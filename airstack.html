@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making developer infrastructure tangible · Airstack · Vysakh G Nair</title>
+<meta name="description" content="How do you make infrastructure tangible? Case study: Airstack's Explorer, Studio and Community let developers try live data and leave with a working query.">
+<!-- seo -->
+<meta name="author" content="Vysakh G Nair">
+<link rel="canonical" href="https://vysakh-nair.github.io/airstack.html">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Vysakh G Nair">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://vysakh-nair.github.io/airstack.html">
+<meta property="og:title" content="Making developer infrastructure tangible · Airstack · Vysakh G Nair">
+<meta property="og:description" content="How do you make infrastructure tangible? Case study: Airstack's Explorer, Studio and Community let developers try live data and leave with a working query.">
+<meta property="og:image" content="https://vysakh-nair.github.io/assets/og/airstack.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Airstack · Developer tools: How do you make infrastructure tangible?">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Making developer infrastructure tangible · Airstack · Vysakh G Nair">
+<meta name="twitter:description" content="How do you make infrastructure tangible? Case study: Airstack's Explorer, Studio and Community let developers try live data and leave with a working query.">
+<meta name="twitter:image" content="https://vysakh-nair.github.io/assets/og/airstack.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://vysakh-nair.github.io/airstack.html#article","mainEntityOfPage":"https://vysakh-nair.github.io/airstack.html","url":"https://vysakh-nair.github.io/airstack.html","headline":"How do you make infrastructure tangible?","name":"Making developer infrastructure tangible · Airstack · Vysakh G Nair","description":"How do you make infrastructure tangible? Case study: Airstack's Explorer, Studio and Community let developers try live data and leave with a working query.","image":"https://vysakh-nair.github.io/assets/og/airstack.png","author":{"@id":"https://vysakh-nair.github.io/#person"},"creator":{"@id":"https://vysakh-nair.github.io/#person"},"publisher":{"@id":"https://vysakh-nair.github.io/#person"},"about":["Developer tools","APIs","Developer experience","Data exploration"],"genre":"Design case study","inLanguage":"en","dateModified":"2026-12-22","isPartOf":{"@id":"https://vysakh-nair.github.io/#website"}},{"@type":"Person","@id":"https://vysakh-nair.github.io/#person","name":"Vysakh G Nair","alternateName":"Vysakh Nair","url":"https://vysakh-nair.github.io/","image":"https://vysakh-nair.github.io/assets/about/me.jpg","jobTitle":"Founding Product Designer","description":"Product designer who designs the layer between systems and people: AI agents, developer tools and financial products.","worksFor":{"@type":"Organization","name":"Senpi"},"address":{"@type":"PostalAddress","addressLocality":"Bangalore","addressCountry":"IN"},"knowsAbout":["Product design","User experience design","Interaction design","AI agents","Developer tools","Financial products"],"sameAs":["https://www.linkedin.com/in/vysakhgnair/","https://github.com/vysakh-nair"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vysakh G Nair","item":"https://vysakh-nair.github.io/"},{"@type":"ListItem","position":2,"name":"Airstack · Developer tools","item":"https://vysakh-nair.github.io/airstack.html"}]}]}</script>
+<!-- /seo -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/core.css">
+<link rel="stylesheet" href="css/parts.css">
+<link rel="stylesheet" href="css/case.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0c0e'/><path d='M22 0h36v100H22A22 22 0 0 1 0 78V22A22 22 0 0 1 22 0z' fill='%23ffd231'/><rect x='55' width='6' height='100' fill='%23fff'/></svg>">
+<script>(function(){var d=document.documentElement,q=location.search;d.classList.remove("no-js");d.classList.add("js");if(/[?&]draft\b/.test(q))d.classList.add("draft");var all=/[?&]all\b/.test(q);if(all)d.classList.add("all");try{if(!all&&!sessionStorage.getItem("seamIntro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("intro")}catch(e){}window.__seamFailsafe=setTimeout(function(){d.classList.remove("intro");d.classList.add("no-seam")},4000)})();</script>
+</head>
+<body class="page page--airstack">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="layer layer--d" id="designed">
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="nav__name" href="index.html">Vysakh G Nair<span>Product designer</span></a>
+    <nav class="nav__links" aria-label="Main">
+      <a class="nav__link" href="index.html#work" aria-current="true">Work</a>
+      <a class="nav__link nav__link--wide" href="index.html#career">Career</a>
+      <a class="nav__link" href="about.html">About</a>
+      <a class="nav__link" href="resume.html">Résumé</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="case-hero">
+  <div class="wrap">
+    <span class="case-hero__chapter">Airstack · Developer tools<span class="case-hero__pos">4 of 4</span></span>
+    <h1>How do you make infrastructure <em class="serif-i accent">tangible?</em></h1>
+    <p class="case-hero__standfirst">Airstack gave developers blockchain data through APIs: who owns what, which tokens exist and what an account has done, across several chains. Its value was hard to see until they built with it. My goal: let developers experience that value before asking them to integrate. Airstack was the first product of the company that later built Moxie and Senpi.</p>
+    <div class="case-hero__facts">
+      <span class="kicker">2022–2024</span>
+      <span class="kicker">Explorer → Studio → Community</span>
+      <span class="kicker kicker--status">Shipped</span>
+    </div>
+    <div class="reel" data-reel>
+      <ul class="reel__track" aria-label="Screens from this project">
+    <li class="reel__item reel__item--web" style="--ar:1.6"><img src="assets/fresh/airstack/explorer-landing-top.webp" width="2880" height="2160" alt="Airstack Explorer: search an identity or token and browse its data" decoding="async"></li>
+    <li class="reel__item reel__item--web" style="--ar:1.6"><img src="assets/fresh/airstack/token-details.webp" width="2880" height="2584" alt="Explorer token details: a collection&#x27;s stats, with its holders in a table" decoding="async"></li>
+    <li class="reel__item reel__item--web" style="--ar:1.6"><img src="assets/fresh/airstack/studio-ai/ai-generated.webp" width="2880" height="1976" alt="Studio&#x27;s AI assistant: the typed sentence at the top, and below it the generated GraphQL query beside its response" decoding="async" loading="lazy"></li>
+    <li class="reel__item reel__item--web" style="--ar:1.6"><img src="assets/fresh/airstack/builder/builder-page.png" width="1440" height="1128" alt="Airstack’s no-code query builder: what to ask about across the top, filters, the attributes to display, and Run query" decoding="async" loading="lazy"></li>
+    <li class="reel__item reel__item--web" style="--ar:1.6"><img src="assets/fresh/airstack/studio-ai/studio-graphiql.webp" width="2880" height="2256" alt="Studio&#x27;s GraphQL explorer: a query and its JSON response" decoding="async" loading="lazy"></li>
+    <li class="reel__item reel__item--web" style="--ar:1.6"><img src="assets/fresh/airstack/community/community.webp" width="2880" height="2256" alt="Studio community: queries published and discussed by developers" decoding="async" loading="lazy"></li>
+      </ul>
+      <div class="reel__ctl"><button type="button" class="reel__btn reel__prev" aria-label="Previous screens"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" class="reel__btn reel__next" aria-label="Next screens"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></div>
+    </div>
+    <div class="case-end__metrics" style="margin-top:32px">
+      <div class="metric"><span class="metric__big">100+</span><span class="metric__label">startups and projects adopted the APIs</span><span class="metric__note">Company-wide</span></div>
+      <div class="metric"><span class="metric__big">Coinbase Wallet</span><span class="metric__label">among the adopters</span><span class="metric__note">Company-wide</span></div>
+    </div>
+    <div class="scope rv">
+      <div><span class="kicker">Role</span><p>Founding product designer · only designer</p></div>
+      <div><span class="kicker">Owned</span><p>Explorer · Studio · product UX</p></div>
+      <div><span class="kicker">Worked with</span><p>Founder · engineering · developer community</p></div>
+      <div><span class="kicker">Scope</span><p>Developer experience: docs → Explorer → Studio → community</p></div>
+    </div>
+    <figure class="fig rv" style="margin-top:44px">
+      <div class="shot shot--web"><img src="assets/fresh/airstack/explorer-landing-top.webp" width="2880" height="2160" alt="Airstack Explorer: search an identity or token and browse its data" loading="lazy"></div>
+      <figcaption>Explorer: the API you can see.</figcaption>
+    </figure>
+  </div>
+  <template class="brief brief--case" data-box=".shot">
+    <p class="brief__k">The reasoning · Airstack · Developer tools</p>
+    <dl>
+      <div><dt>Problem</dt><dd>Developers couldn't see the data's value without building a proof of concept first.</dd></div>
+      <div><dt>Evidence</dt><dd>Customer calls, support questions, and the same proof-of-concept pattern again and again.</dd></div>
+      <div><dt>Decision</dt><dd>Let developers experience the data before asking them to integrate it.</dd></div>
+      <div><dt>Trade-off</dt><dd>A demo on sample data would have been cheaper to build. Developers needed something real enough to ship, so Explorer runs on live data.</dd></div>
+      <div><dt>Result</dt><dd>The first step changed from reading docs to trying the data. 100+ startups and projects adopted the APIs, Coinbase Wallet among them.</dd></div>
+    </dl>
+  </template>
+</section>
+
+<nav class="case-toc" aria-label="On this page">
+  <div class="wrap">
+    <span class="case-toc__k">On this page</span>
+    <a href="#problem">Problem</a>
+    <a href="#explorer">Explorer</a>
+    <a href="#studio">Studio</a>
+    <a href="#community">Community</a>
+    <a href="#results">Results and reflection</a>
+  </div>
+</nav>
+
+<!-- ================= PROBLEM ================= -->
+<section id="problem" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">The problem</p>
+    <h2>Developers had to build before they could understand.</h2>
+    <div class="case-body">
+      <p>The docs explained the API, but many developers still built a proof of concept just to learn whether Airstack could solve their problem. Engineering time went into validating the product, not building with it. We heard it on customer calls and in support questions, and saw the same proof-of-concept pattern again and again.</p>
+    </div>
+    <span class="sublabel">The developer's first hour</span>
+    <div class="xlate rv">
+      <div class="xlate-row"><b>Before</b><i>→</i><span>Read the docs, write a query, build a proof of concept, then find out whether the data fits.</span></div>
+      <div class="xlate-row"><b style="color:var(--accent)">Shipped</b><i>→</i><span><strong style="color:var(--ink)">Search a real wallet or token, see its data, and copy the query behind the view.</strong></span></div>
+    </div>
+    <div class="case-body">
+    </div>
+  </div>
+</section>
+
+<!-- ================= DECISION 01 ================= -->
+<section id="explorer" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">Decision 01 · Explorer</p>
+    <h2>Let developers experience the data before integrating it.</h2>
+    <p class="dec-intro public-only">It couldn't be a demo. What developers found had to be real enough to ship, so Explorer ran on live data, with a production-ready query behind every view.</p>
+    <figure class="fig rv public-only" style="margin-top:36px">
+      <div class="gallery gallery--2 gallery--even" style="--ar:1/1">
+        <div class="shot"><img src="assets/fresh/airstack/early/early-explorer-opensea.webp" width="2800" height="2810" alt="An early Explorer: a recent-activity feed for OpenSea, with filters on the left and trending lists on the right" loading="lazy"></div>
+        <div class="shot"><img src="assets/fresh/airstack/early/early-details-opensea.webp" width="2800" height="2964" alt="An early details page for OpenSea: project summary, a comparison table, ranked lists of collections and a column of stats" loading="lazy"></div>
+      </div>
+      <figcaption>An early version of Explorer, built to show the richness of the API's data visually.</figcaption>
+    </figure>
+    <figure class="fig rv public-only" style="margin-top:44px">
+      <div class="gallery gallery--2 gallery--even" style="--ar:4/3">
+        <div class="shot"><img src="assets/fresh/airstack/explorer-landing-top.webp" width="2880" height="2160" alt="Airstack Explorer: search an identity or token and browse its data" loading="lazy"></div>
+        <div class="shot"><img src="assets/fresh/airstack/token-details.webp" width="2880" height="2584" alt="Explorer token details: a collection's stats, with its holders in a table" loading="lazy"></div>
+      </div>
+      <figcaption>The latest Explorer.</figcaption>
+    </figure>
+    <div class="case-body public-only" style="margin-top:28px">
+      <p>Developers could browse identities, tokens and activity across chains, then take the GraphQL behind any view. GraphQL is the query language the APIs used.</p>
+    </div>
+    <div class="public-only" style="margin-top:44px">
+      <div class="proto rv" data-proto="airstack-explorer" data-min="760" data-title="Airstack explorer, clickable prototype" style="--ar:1440/1080;max-width:1440px">
+        <div class="proto__bar"><span class="proto__ctl"><button type="button" class="proto__back" disabled>Back</button><button type="button" class="proto__reset" disabled>Start over</button><button type="button" class="proto__full" aria-haspopup="dialog"><svg class="proto__xi" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg>Expand</button></span></div>
+        <div class="proto__frame"><a class="proto__still" href="proto/airstack-explorer/index.html"><img src="proto/airstack-explorer/img/home.webp" alt="Airstack Explorer home: search, Recommended Frames For You, Top Farcaster Creators this month, and lists of frames, tokens and mints" loading="lazy"></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DECISION 02 ================= -->
+<section id="studio" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">Decision 02 · Studio</p>
+    <h2>Plain language in, real GraphQL out, and always visible.</h2>
+    <p class="dec-intro">Knowing what you want and expressing it in GraphQL are different problems. AI wrote the query; the developer kept the code.</p>
+    <p class="step-cap rv">The query builder: pick what you want and set filters, no query to write.</p>
+    <div data-play class="detail-row rv">
+      <figure class="fig" style="max-width:782px">
+        <div class="shot shot--pad shot--dark"><span class="shot__in"><img src="assets/fresh/airstack/builder/builder-card.webp" width="1476" height="1810" alt="The query builder card: five kinds of thing to ask about across the top, filter rows such as Blockchains: Polygon and NFTs to include: All NFTs, then the attributes to display" loading="lazy"><button type="button" class="hot hot--light hot--r" data-part="entity" data-num="1" style="left:2.00%;top:9.40%;width:96.50%;height:8.60%" aria-label="Note 1: the entity row"></button><button type="button" class="hot hot--light hot--r" data-part="filters" data-num="2" style="left:3.00%;top:27.50%;width:94.50%;height:31.50%" aria-label="Note 2: the filters"></button></span></div>
+      </figure>
+      <ol class="notes">
+        <li data-for="entity"><b>Start from the thing you care about</b>: an address, collection, NFT, POAP or marketplace.</li>
+        <li data-for="filters"><b>Filters are plain label-and-value rows</b>, with sensible defaults already chosen.</li>
+        <li><b>Nothing is hidden</b>: the generated GraphQL stays editable, so AI never becomes a black box.</li>
+      </ol>
+    </div>
+    <div style="margin-top:44px">
+      <div class="proto rv" data-proto="airstack-builder" data-min="760" data-title="Airstack builder, clickable prototype" style="--ar:1400/1300;max-width:1400px">
+        <div class="proto__bar"><span class="proto__ctl"><button type="button" class="proto__back" disabled>Back</button><button type="button" class="proto__reset" disabled>Start over</button><button type="button" class="proto__full" aria-haspopup="dialog"><svg class="proto__xi" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg>Expand</button></span></div>
+        <div class="proto__frame"><a class="proto__still" href="proto/airstack-builder/index.html"><img src="proto/airstack-builder/img/empty.webp" alt="The no-code query builder before anything is chosen: five kinds of thing to ask about, and Run Query disabled" loading="lazy"></a></div>
+      </div>
+    </div>
+    <p class="step-cap rv">What replaced it: an AI assistant in Studio that builds the query from plain language.</p>
+    <div style="margin-top:24px">
+      <div class="proto rv" data-proto="airstack-studio" data-min="760" data-title="Airstack studio, clickable prototype" style="--ar:1440/988;max-width:1440px">
+        <div class="proto__bar"><span class="proto__ctl"><button type="button" class="proto__back" disabled>Back</button><button type="button" class="proto__reset" disabled>Start over</button><button type="button" class="proto__full" aria-haspopup="dialog"><svg class="proto__xi" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg>Expand</button></span></div>
+        <div class="proto__frame"><a class="proto__still" href="proto/airstack-studio/index.html"><img src="proto/airstack-studio/img/focused.webp" alt="Airstack Studio with the AI Assistant field focused, showing its hint text" loading="lazy"></a></div>
+      </div>
+    </div>
+    <figure class="fig rv" style="margin-top:44px">
+      <div class="shot"><img src="assets/fresh/airstack/studio-ai/ai-generated.webp" width="2880" height="1976" alt="Studio's AI assistant: the typed sentence at the top, and below it the generated GraphQL query beside its response" loading="lazy"></div>
+      <figcaption>Studio: a sentence in, an editable GraphQL query out.</figcaption>
+    </figure>
+    <figure class="fig rv" style="margin-top:44px">
+      <div class="shot"><img src="assets/fresh/airstack/studio-ai/studio-graphiql.webp" width="2880" height="2256" alt="Studio's GraphQL explorer: a query and its JSON response" loading="lazy"></div>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= DECISION 03 ================= -->
+<section id="community" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">Decision 03 · Community</p>
+    <h2>Turn individual queries into shared knowledge.</h2>
+    <p class="dec-intro">The same useful queries were being written again and again, one developer at a time. We extended Studio so developers could publish queries, ask questions and build on each other's work.</p>
+    <figure class="fig rv" style="margin-top:32px">
+      <div class="shot shot--web"><img src="assets/fresh/airstack/community/community.webp" width="2880" height="2256" alt="Studio community: queries published and discussed by developers" loading="lazy"></div>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= OUTCOMES ================= -->
+<section id="results" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">Outcomes</p>
+    <div class="case-end__metrics" style="margin-top:12px">
+      <div class="metric"><span class="metric__big">100+</span><span class="metric__label">startups and projects adopted the APIs</span><span class="metric__note">Company-wide</span></div>
+      <div class="metric"><span class="metric__big">Coinbase Wallet</span><span class="metric__label">among the adopters</span><span class="metric__note">Company-wide</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REFLECTION ================= -->
+<section id="reflection" class="case-end">
+  <div class="wrap">
+    <p class="case-label">What I learned</p>
+    <h2>Show the value before asking for the integration.</h2>
+    <p>The first interaction changed from “read the docs” to “try it.”</p>
+  </div>
+</section>
+
+<nav class="case-nav" aria-label="Case studies">
+  <div class="wrap">
+    <a href="moxie.html">← Moxie · Creator economy</a>
+    <a href="index.html#work">All work</a>
+  </div>
+</nav>
+
+<a class="next-chapter" href="index.html#work">
+  <div class="wrap">
+    <span class="kicker">That's all four</span>
+    <h2>Back to all&nbsp;work&nbsp;→</h2>
+  </div>
+</a>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <a class="site-foot__mail" href="mailto:vysakhnair.me@gmail.com">vysakhnair.me@gmail.com</a>
+    <nav aria-label="Footer">
+      <a href="index.html#work">All work</a>
+      <a href="resume.html">Résumé</a>
+      <a href="about.html">About</a>
+      <a href="https://paragraph.com/@designchannel/designer-of-the-week-vysakh-g-nair" target="_blank" rel="noopener">Featured ↗</a>
+      <a href="https://www.linkedin.com/in/vysakhgnair/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </nav>
+  </div>
+</footer>
+
+</div>
+
+<script src="js/seam.js"></script>
+<script src="js/site.js"></script>
+<script src="js/parts.js"></script>
+</body>
+</html>

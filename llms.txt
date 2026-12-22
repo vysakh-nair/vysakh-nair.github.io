@@ -1,0 +1,24 @@
+# Vysakh G Nair
+
+> Portfolio of Vysakh G Nair, a founding product designer based in Bangalore, India. He designs the layer between systems and people: AI agents, developer tools and financial products.
+
+Since 2022 he has been founding product designer, and the only designer, in one role as the product evolved: first Airstack (blockchain data APIs for developers), then Moxie (creator tokens, from 2024), then Senpi (an AI agent that trades for you, from 2025). He works directly with the CEO, engineering, growth and customers, and carries product management and testing as well as design. He studied computer science and is self-taught in design.
+
+## Case studies
+
+- [Senpi · HyperSim (2026): How do you tell a good strategy from a lucky one?](https://vysakh-nair.github.io/simulations.html): Lets traders test every variation of a strategy with virtual money, read each one against unchanged copies of the original, and take the best one live. Early usage: 320 completed simulations from 64 accounts.
+- [Senpi · Trust (2025–now): How do you make AI trustworthy when it controls money?](https://vysakh-nair.github.io/senpi.html): Made an AI trading agent's behaviour visible and its consequential actions controllable. Sign-ups that funded a wallet rose from ~1% to 11% (team result across onboarding, funding and trust).
+- [Moxie · Creator economy (2024–25): How do you make a complex market understandable?](https://vysakh-nair.github.io/moxie.html): Made launching and buying a creator's token understandable, first inside a social feed, then in our own product. 10K+ creator tokens launched in the Frames phase (product scale).
+- [Airstack · Developer tools (2022–24): How do you make infrastructure tangible?](https://vysakh-nair.github.io/airstack.html): Let developers explore live blockchain data and leave with a working query, before integrating anything. 100+ startups and projects adopted Airstack's APIs (company-wide adoption).
+
+## About
+
+- [About](https://vysakh-nair.github.io/about.html): background, how the role grew, and life outside work.
+- [Résumé](https://vysakh-nair.github.io/resume.html): experience, education and skills.
+- [Résumé, PDF](https://vysakh-nair.github.io/assets/Vysakh-G-Nair-Resume.pdf): two pages, plain text.
+- [LinkedIn](https://www.linkedin.com/in/vysakhgnair/)
+
+## Notes
+
+- Each case study page holds clickable prototypes of the shipped product; the text of every page is in the HTML.
+- Figures on this site are the ones stated on the pages; team results are labelled as team results.

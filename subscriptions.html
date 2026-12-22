@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senpi · Pricing · Vysakh G Nair</title>
+<meta name="description" content="What makes someone pay for an AI quant? Taking Senpi from trading fees to a pure subscription business, and rebuilding the product around the moments people pay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/core.css">
+<link rel="stylesheet" href="css/parts.css">
+<link rel="stylesheet" href="css/case.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0c0e'/><path d='M22 0h36v100H22A22 22 0 0 1 0 78V22A22 22 0 0 1 22 0z' fill='%23ffd231'/><rect x='55' width='6' height='100' fill='%23fff'/></svg>">
+<script>(function(){var d=document.documentElement,q=location.search;d.classList.remove("no-js");d.classList.add("js");if(/[?&]draft\b/.test(q))d.classList.add("draft");var all=/[?&]all\b/.test(q);if(all)d.classList.add("all");try{if(!all&&!sessionStorage.getItem("seamIntro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("intro")}catch(e){}window.__seamFailsafe=setTimeout(function(){d.classList.remove("intro");d.classList.add("no-seam")},4000)})();</script>
+<!-- gate -->
+<style>
+html.gated { overflow: hidden; }
+html.gated body > :not(.gate) { visibility: hidden !important; }
+.gate { position: fixed; inset: 0; z-index: 2147483000; overflow: auto; overscroll-behavior: contain; background: var(--canvas, #fff); color: var(--ink); }
+.gate .nav { right: 0 !important; }
+/* the lock: the case study's own opening plate, with a form where the story would start */
+html.lock-wait .lock__card { visibility: hidden; }
+.lock { display: flex; align-items: center; min-height: min(74vh, 760px); margin-bottom: clamp(30px, 4vw, 56px); }
+.lock__in { width: 100%; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 420px); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.lock .case-hero__chapter { display: block; }
+.lock h1 { font-size: clamp(34px, 4.6vw, 76px); max-width: 12.5em; }
+.lock__why { margin-top: clamp(20px, 2.4vw, 32px); max-width: 26em; font-size: clamp(17.5px, 1.4vw, 21px); line-height: 1.45; }
+.lock__card { --p: clamp(22px, 2.4vw, 32px); padding: calc(var(--p) - 3px) var(--p) calc(var(--p) - 5px); border-radius: clamp(20px, 2vw, 28px); background: #fff; color: var(--ink); box-shadow: 0 9px 0 rgba(0, 0, 0, .3); }
+.lock__label { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 19px; font-weight: 800; line-height: 1.1; }
+.lock__label svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.lock__field { position: relative; margin-top: 14px; }
+.lock__field input {
+  width: 100%; height: 56px; padding: 0 86px 0 16px; border: 2px solid var(--ink); border-radius: 14px; background: #fff; color: var(--ink);
+  font-family: var(--text); font-size: 18px; line-height: 1; box-shadow: 0 4px 0 var(--slab-soft);
+}
+.lock__field input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 14px; }
+.lock__field input[aria-invalid="true"] { border-color: #b3261e; }
+.lock__show { position: absolute; right: 8px; top: 8px; height: 40px; padding: 0 14px; border-radius: 999px; background: var(--wash); font-family: var(--display); font-size: 14.5px; font-weight: 700; line-height: 1; }
+.lock__show:hover { background: #e6e6e1; }
+.lock__show:active { transform: translateY(1px); }
+.lock__msg { min-height: 1.45em; margin-top: 10px; font-size: 15px; font-weight: 600; line-height: 1.45; color: #b3261e; }
+.lock__go { width: 100%; justify-content: center; margin-top: 8px; border: 0; }
+.lock__go[disabled] { opacity: .7; cursor: progress; transform: none; }
+.lock__ask { margin-top: 20px; font-size: 15px; line-height: 1.4; color: var(--ink-70); }
+.lock__ask a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+.lock__nojs { margin-top: 14px; font-size: 15px; font-weight: 600; }
+.lock-hero .hero__foot { max-width: calc(560px + var(--gutter)); }
+.lock-hero__form { position: absolute; z-index: 2; right: var(--gutter); bottom: 56px; width: min(420px, 34vw); }
+.lock-hero .lock__card { box-shadow: 0 0 0 1px rgba(11, 11, 12, .14), -12px 12px 0 rgba(11, 11, 12, .22); }
+@media (max-width: 999px) {
+  .lock-hero { min-height: 100svh; padding-bottom: 56px; }
+  .lock-hero__form { position: static; width: auto; max-width: 460px; margin: 36px var(--gutter) 0; }
+  .lock-hero .lock__card { box-shadow: 0 0 0 1px rgba(11, 11, 12, .14), -8px 8px 0 rgba(11, 11, 12, .22); }
+}
+@keyframes lock-no { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+.lock__card.is-wrong { animation: lock-no .36s ease both; }
+@media (max-width: 900px) {
+  .lock { min-height: 0; }
+  .lock__in { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .lock__card.is-wrong { animation: none; } }
+</style>
+<script>(function(){var d=document.documentElement;try{if(/bot|crawl|spider|slurp|google-inspectiontool|chatgpt-user|perplexity|claude-user|claude-web|facebookexternalhit|bingpreview|mediapartners/i.test(navigator.userAgent)||sessionStorage.getItem("lock:BWMln8ThfPMY"))return}catch(e){}d.classList.add("gated")})();</script>
+<!-- /gate -->
+</head>
+<body class="page page--subscriptions">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="layer layer--d" id="designed">
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="nav__name" href="index.html">Vysakh G Nair<span>Product designer</span></a>
+    <nav class="nav__links" aria-label="Main">
+      <a class="nav__link" href="index.html#work" aria-current="true">Work</a>
+      <a class="nav__link nav__link--wide" href="index.html#career">Career</a>
+      <a class="nav__link" href="about.html">About</a>
+      <a class="nav__link" href="resume.html">Résumé</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="case-hero">
+  <div class="wrap">
+    <span class="case-hero__chapter">Senpi · Pricing<span class="case-hero__pos">4 of 5</span></span>
+    <h1>What makes someone pay <em class="serif-i accent">for an AI quant?</em></h1>
+    <p class="case-hero__standfirst">In October 2026 Senpi, a platform where an AI agent trades crypto for you, stopped charging a fee on trades and became a pure subscription business. That changed the job of every screen: it now had to turn a trader into a subscriber. I designed how the change met users, then rebuilt the first week around the moments people actually pay.</p>
+    <div class="case-hero__facts">
+      <span class="kicker">October 2026</span>
+      <span class="kicker">Pricing and growth</span>
+      <span class="kicker kicker--status">Shipped · results early</span>
+    </div>
+    <div class="case-end__metrics" style="margin-top:32px">
+      <div class="metric"><span class="metric__big">0%</span><span class="metric__label">Senpi fee on paid plans</span><span class="metric__note">Shipped</span></div>
+      <div class="metric"><span class="metric__big">46%</span><span class="metric__label">more users ahead at zero fee, on 90 days of past trades</span><span class="metric__note">Modelled</span></div>
+      <div class="metric"><span class="metric__big">37.6% vs 3.3%</span><span class="metric__label">paid: funded a strategy in 3 days and came back, against everyone new</span><span class="metric__note">Observed · a correlation</span></div>
+    </div>
+    <div class="scope rv">
+      <div><span class="kicker">Role</span><p>Founding product designer · only designer</p></div>
+      <div><span class="kicker">Owned</span><p>Pricing surfaces · onboarding · activation</p></div>
+      <div><span class="kicker">Worked with</span><p>Founders · engineering · growth</p></div>
+      <div><span class="kicker">Scope</span><p>Plans · launch · usage · Get started · first-strategy path</p></div>
+    </div>
+    <figure class="fig rv" style="margin-top:44px">
+      <div class="shot"><img src="assets/senpi-fees/plans.webp" alt="Senpi plans: 0% trading fees on every paid plan" loading="lazy"></div>
+      <figcaption>The plans after the change: intelligence and capacity, no fee tiers.</figcaption>
+    </figure>
+  </div>
+  <template class="brief brief--case" data-box=".shot">
+    <p class="brief__k">The reasoning · Senpi · Pricing</p>
+    <dl>
+      <div><dt>Problem</dt><dd>A fee on every trade made Senpi look like one more app, and the professionals who drive the volume avoid those.</dd></div>
+      <div><dt>Evidence</dt><dd>84% of non-market-maker volume carries no app fee. 3.3% of new users paid; 37.6% of those who funded a strategy and came back did.</dd></div>
+      <div><dt>Decision</dt><dd>0% fees on paid plans, then a first week rebuilt around one path: pick a strategy, preview it, go live.</dd></div>
+      <div><dt>Trade-off</dt><dd>We gave up the fee, about $3K a month. Accounts without a plan still pay 0.03%, so subscribing has a reason.</dd></div>
+      <div><dt>Result</dt><dd>Too early to call. The two days after launch brought 3.5 new customers a day against 1.7 in October, and in-app purchases went live the same days.</dd></div>
+    </dl>
+  </template>
+</section>
+
+<nav class="case-toc" aria-label="On this page">
+  <div class="wrap">
+    <span class="case-toc__k">On this page</span>
+    <a href="#bet">The bet</a>
+    <a href="#launch">The launch</a>
+    <a href="#evidence">What makes a subscriber</a>
+    <a href="#changes">What we changed</a>
+    <a href="#misses">What didn't go to plan</a>
+    <a href="#results">Results</a>
+    <a href="#reflection">Reflection</a>
+  </div>
+</nav>
+
+<!-- ================= 01 THE BET ================= -->
+<section id="bet" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">01 — The bet</p>
+    <h2>A fee on every trade made Senpi look like one more trading app.</h2>
+    <div class="case-body">
+      <p>Senpi earned from a fee on every trade and from subscriptions to its AI. The fee was small, about $3,060 a month. The signal it sent was not: the professionals we wanted most don't trade through apps that take a cut.</p>
+    </div>
+    <div class="trust-grid" style="margin-top:36px">
+      <div class="trust-item trust-item--stat rv"><span class="kicker">The professionals</span><h3>84%</h3><p>of Hyperliquid volume outside market makers carries no app fee at all. Serious traders go direct and pay the exchange only.</p></div>
+      <div class="trust-item trust-item--stat rv"><span class="kicker">Our best users</span><h3>$16 vs $128</h3><p>a month in fees against what they paid us in plans and credits. Noise to them. The two high-volume users who did notice it left.</p></div>
+      <div class="trust-item trust-item--stat rv"><span class="kicker">The traders</span><h3>90 → 131</h3><p>users net positive over 90 days, re-priced at zero: 46% more. A model of past trades, not observed growth. Users ahead after their first month were likelier to still be trading in month four: 31% against 21.5%.</p></div>
+      <div class="trust-item trust-item--stat rv"><span class="kicker">The scale</span><h3>10×</h3><p>A projection: at 10,000 subscribers, subscriptions bring in about ten times what the fee ever could.</p></div>
+    </div>
+    <span class="sublabel">Options weighed</span>
+    <div class="xlate rv">
+      <div class="xlate-row"><b>A lower rate</b><i>→</i><span>Still a line on a desk's statement. Professionals need zero, not low.</span></div>
+      <div class="xlate-row"><b>Rates that fall by plan</b><i>→</i><span>Worth about $4.50 a month to a typical trader. Complexity for nothing.</span></div>
+      <div class="xlate-row"><b>A new no-fee plan</b><i>→</i><span>The riskiest: the plan below it already renewed at only 54%.</span></div>
+      <div class="xlate-row"><b>Zero for everyone</b><i>→</i><span>Removes the reason to subscribe.</span></div>
+      <div class="xlate-row"><b style="color:var(--accent)">Chosen</b><i>→</i><span><strong style="color:var(--ink)">0% on every paid plan, 0.03% without one.</strong> Plans climb on capacity, never on fees.</span></div>
+    </div>
+    <p class="rv" style="margin-top:24px;color:var(--ink-50);font-size:15px">The founders made the call. I designed how it met users, and what the product did next.</p>
+  </div>
+</section>
+
+<!-- ================= 02 THE LAUNCH ================= -->
+<section id="launch" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">02 — The launch</p>
+    <h2>Say 0% once, loudly. Then let plans sell capacity.</h2>
+    <p class="dec-intro">One announcement where intent is high, one quiet banner everywhere else, and plans rewritten so the fee is one line on every plan.</p>
+    <div class="detail-row rv" style="margin-top:36px">
+      <figure class="fig">
+        <div class="loupe">
+          <div class="shot"><img src="assets/senpi-fees/announce-modal.png" alt="0% trading fees announcement" loading="lazy"></div>
+        </div>
+      </figure>
+      <ol class="notes">
+        <li><b>One number does the work.</b> 0%, then the comparison that makes it mean something: MetaMask, Phantom, Rabby.</li>
+        <li><b>The small print is on the modal:</b> “Free trial trades carry a 0.03% Senpi fee.”</li>
+        <li><b>Two clear exits.</b> Subscribe for 0%, or continue the trial.</li>
+      </ol>
+    </div>
+    <figure class="fig rv" style="margin-top:40px">
+      <div class="shot"><img src="assets/senpi-fees/banner.webp" alt="0% banner above the app" loading="lazy"></div>
+      <figcaption>Everywhere else, one dismissible line: compare fees, or subscribe.</figcaption>
+    </figure>
+    <div class="detail-row rv" style="margin-top:56px">
+      <figure class="fig">
+        <div class="loupe loupe--r">
+          <div class="shot"><img src="assets/senpi-fees/detail-usage.png" alt="Plan usage: AI credits and strategy limits" loading="lazy"></div>
+        </div>
+      </figure>
+      <ol class="notes">
+        <li><b>Plans climb on capacity.</b> Credits, strategies running at once, new strategies a cycle.</li>
+        <li><b>Usage in one glance</b>, one tap from the composer, so the next plan shows up when it is needed.</li>
+        <li><b>Top up in place</b>, without leaving the session.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 WHAT MAKES A SUBSCRIBER ================= -->
+<section id="evidence" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">03 — What makes a subscriber</p>
+    <h2>Funding a strategy, then coming back. Neither works alone.</h2>
+    <div class="case-body">
+      <p>With subscriptions as the only revenue, we studied who pays. The comparison below covers the 2,065 people who first chatted with their agent between 1 September and 20 October. The detail on the moment of payment comes from the 47 new and 3 returning customers of 30 September to 28 October.</p>
+    </div>
+    <div class="funnel funnel--rel rv" style="margin-top:32px">
+      <div class="funnel__row"><span class="funnel__label">Everyone new</span><div class="funnel__bar-wrap"><div class="funnel__bar" data-w="8.8%"></div><span class="funnel__val">3.3%</span></div></div>
+      <div class="funnel__row"><span class="funnel__label">Funded, never came back</span><div class="funnel__bar-wrap"><div class="funnel__bar" data-w="0.6%"></div><span class="funnel__val">0%</span></div></div>
+      <div class="funnel__row"><span class="funnel__label">Came back, nothing funded</span><div class="funnel__bar-wrap"><div class="funnel__bar" data-w="17.6%"></div><span class="funnel__val">6.6%</span></div></div>
+      <div class="funnel__row"><span class="funnel__label">Funded in 3 days, back 4+ days</span><div class="funnel__bar-wrap"><div class="funnel__bar funnel__bar--accent" data-w="100%"></div><span class="funnel__val" style="color:var(--paper)">37.6%</span></div></div>
+    </div>
+    <p class="rv" style="margin-top:14px;color:var(--ink-50);font-size:14px">Share of each group who paid. Bars are scaled to the largest group. A correlation: engaged people both fund and pay. We designed for the pattern, not a proven cause.</p>
+    <p class="method"><b>How to read this.</b> Paid means became a paying customer. Funded means put money into a strategy in their first three days. Came back means active on four or more days of their first week. The 37.6% group was 109 people, 5% of new users and 60% of new payers. The funded-and-never-returned group was 29.</p>
+    <div class="trust-grid" style="margin-top:40px">
+      <div class="trust-item rv"><h3>Three moments tip people</h3><p>The trial ending while money is running. Running out of credits. Checkout at signup, which converts on intent but activates poorly: of 9 such buyers, 3 cancelled and 4 never traded.</p></div>
+      <div class="trust-item rv"><h3>Some starts lead nowhere</h3><p>0% of people who opened with “Scan Senpi Signals” or “Fund my wallet” paid. 75 of 84 wallets added at signup had no Hyperliquid trading to read.</p></div>
+      <div class="trust-item rv"><h3>One start does best, narrowly</h3><p>“Help me choose a trading strategy” converts best of the starters people actually use: 3.9% of 486, against 3.3% overall.</p></div>
+      <div class="trust-item rv"><h3>Connectors mark the power users</h3><p>27% of the 120 people who connected Senpi to their own AI assistant, such as Claude or ChatGPT, paid. They buy 91% of top-ups, and come back through their own AI every day.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 WHAT WE CHANGED ================= -->
+<section id="changes" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">04 — What we changed</p>
+    <h2>One path through the first week: pick a strategy, preview it, go live.</h2>
+    <div class="flow rv" style="margin-top:24px">
+      <span class="flow__step">Match with a strategy</span><span class="flow__arrow">→</span>
+      <span class="flow__step">Preview, no real funds</span><span class="flow__arrow">→</span>
+      <span class="flow__step accent">Go live</span>
+    </div>
+
+    <span class="sublabel">Cut what didn't lead to a strategy</span>
+    <ul class="changes rv">
+      <li><div><b>Add-a-wallet step, out of onboarding.</b><p>Most wallets were empty; the first report read nothing. Onboarding got lighter.</p></div><span class="status status--shipped">Shipped</span></li>
+      <li><div><b>Wallet prompt on first chat, removed.</b><p>It pulled attention from creating a strategy, the thing that works.</p></div><span class="status status--shipped">Shipped</span></li>
+      <li><div><b>“Scan Senpi Signals” and “Fund my wallet”, off Get started.</b><p>0% paid from either. People fund a strategy they've chosen, not a wallet.</p></div><span class="status status--shipped">Shipped</span></li>
+    </ul>
+
+    <span class="sublabel">Point everything at that path</span>
+    <ul class="changes rv">
+      <li><div><b>Centre stage for what works: choosing a first strategy.</b><p>With the dead-end starters gone, “Help me choose a trading strategy” stands out in Get started. A new “Deploy your first strategy” bar under the composer opens two short videos that lead to the same place.</p></div><span class="status status--shipped">Shipped</span></li>
+      <li><div><b>Paid before using the agent? Straight into a first strategy.</b><p>Subscribe, then a success screen whose one action starts “Help me choose a trading strategy”.</p></div><span class="status status--shipped">Shipped</span></li>
+      <li><div><b>Paper trading as the preview.</b><p>Something running before any money moves, so there's a reason to come back before funding.</p></div><span class="status status--next">Next</span></li>
+    </ul>
+    <div class="gallery gallery--2 rv" style="margin-top:20px">
+      <figure class="fig">
+        <div class="shot"><img src="assets/senpi-fees/get-started.png" alt="Get started with Deploy your first strategy" loading="lazy"></div>
+        <figcaption>Fewer starters, so the one that works stands out. The video bar above them leads to the same first strategy.</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="shot"><img src="assets/senpi-fees/first-strategy-video.webp" alt="Pick and launch your first strategy video" loading="lazy"></div>
+        <figcaption>Two short videos: pick it, review it, put it live.</figcaption>
+      </figure>
+    </div>
+
+    <span class="sublabel">Design the moments people pay</span>
+    <ul class="changes rv">
+      <li><div><b>Starter limits that lead to the next plan.</b><p>Heavy Starter users were topping up instead of upgrading.</p></div><span class="status status--shipped">Shipped</span></li>
+      <li><div><b>Suggest the next plan once a month's top-ups cost more.</b><p>A revenue call: a bigger one-off purchase or a higher recurring plan.</p></div><span class="status status--next">Next</span></li>
+      <li><div><b>“Connect Claude or ChatGPT”, right after the first deploy.</b><p>The habit that marks a subscriber, offered at the moment it's most useful.</p></div><span class="status status--shipped">Shipped</span></li>
+      <li><div><b>Deposits without the 2FA step.</b><p>Funding is the step that matters most, so friction there costs the most.</p></div><span class="status status--exploring">Exploring</span></li>
+    </ul>
+
+  </div>
+</section>
+
+<!-- ================= 05 WHAT DIDN'T GO TO PLAN ================= -->
+<section id="misses" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">05 — What didn't go to plan</p>
+    <h2>Strategy limits pushed too hard, twice.</h2>
+    <p class="dec-intro">Limits were meant to move people up a plan. In two places they pushed people away instead, and we walked both back.</p>
+    <div class="misses">
+      <article class="miss rv">
+        <span class="kicker">Existing subscribers</span>
+        <h3>Changing the deal mid-subscription</h3>
+        <ol>
+          <li><span>The bet</span><p>Apply the new limits at their next renewal, so they'd upgrade to keep what they had.</p></li>
+          <li><span>What happened</span><p>They cancelled instead.</p></li>
+          <li><span>What we did</span><p>Grandfathered everyone already paying. Limits apply to new subscribers only.</p></li>
+        </ol>
+      </article>
+      <article class="miss rv">
+        <span class="kicker">New subscribers</span>
+        <h3>A warning louder than the problem</h3>
+        <ol>
+          <li><span>The bet</span><p>A limit banner above the chat composer, the slot credit alerts already use.</p></li>
+          <li><span>What happened</span><p>It alarmed people more than it should have. Running out of credits stops the agent. Reaching a strategy limit doesn't: the chat still works.</p></li>
+          <li><span>What we did</span><p>No banner. The usage ring by the composer turns red, and one tap shows what's used. The agent knows the limits: try to create a strategy past yours and it says so, and offers the next plan. The upgrade prompt lives in the plan usage card.</p></li>
+        </ol>
+      </article>
+    </div>
+    <div class="opts rv" style="margin-top:20px">
+      <div class="opt"><div class="shot"><img src="assets/senpi-fees/limit-banner-before.png" alt="Before: a red strategy-limit banner above the chat composer, with the usage popover open" loading="lazy"></div><span class="opt__tag">Before</span><p class="opt__why">The credit wall's red banner, for a limit that doesn't stop the chat.</p></div>
+      <div class="opt"><div class="shot"><img src="assets/senpi-fees/limit-after-composer.png" alt="After: a red usage ring beside the composer, opening a plan usage popover" loading="lazy"></div><span class="opt__tag">After · Composer</span><p class="opt__why">Just a red ring. Tap it for usage; the chat stays clear.</p></div>
+      <div class="opt"><div class="shot"><img src="assets/senpi-fees/limit-after-usage-card.png" alt="After: the plan usage card with an upgrade prompt for active strategies" loading="lazy"></div><span class="opt__tag">After · Plan usage</span><p class="opt__why">The upgrade prompt lives where people check their plan.</p></div>
+    </div>
+    <p class="pull miss-rule rv">A limit should speak up <em>only when it stops you.</em></p>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="results" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">Results</p>
+    <h2>Too early to call.</h2>
+    <div class="case-body">
+      <p>The two days after launch, 26 and 27 October, brought 7 new customers, against an October average of 1.7 a day. In-app purchases went live the same days, so the two can't be separated yet. Two days is an early signal, not a result.</p>
+    </div>
+    <p class="rv public-only" style="margin-top:20px;color:var(--ink-70)">Not measured yet: trial-to-paid conversion, 30 and 90-day retention, and Starter top-ups turning into upgrades.</p>
+  </div>
+</section>
+
+<!-- ================= REFLECTION ================= -->
+<section id="reflection" class="case-end">
+  <div class="wrap">
+    <p class="case-label">What I learned</p>
+    <h2>When subscriptions are the business, the first week is the product.</h2>
+    <p>Pricing told professionals what Senpi is. The first week decides whether anyone stays to find out.</p>
+    <p class="case-also">More from Senpi: <a href="senpi.html">Trust</a> and <a href="simulations.html">Simulations</a>.</p>
+  </div>
+</section>
+
+<nav class="case-nav" aria-label="Case studies">
+  <div class="wrap">
+    <a href="moxie.html">← Moxie · Creator tokens</a>
+    <a href="index.html#work">All work</a>
+  </div>
+</nav>
+
+<a class="next-chapter" href="simulations.html">
+  <div class="wrap">
+    <span class="kicker">Next: Senpi · HyperSim</span>
+    <h2>How do you tell a good strategy from a lucky&nbsp;one?&nbsp;→</h2>
+  </div>
+</a>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <a class="site-foot__mail" href="mailto:vysakhnair.me@gmail.com">vysakhnair.me@gmail.com</a>
+    <nav aria-label="Footer">
+      <a href="index.html#work">All work</a>
+      <a href="resume.html">Résumé</a>
+      <a href="about.html">About</a>
+      <a href="https://paragraph.com/@designchannel/designer-of-the-week-vysakh-g-nair" target="_blank" rel="noopener">Featured ↗</a>
+      <a href="https://www.linkedin.com/in/vysakhgnair/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </nav>
+  </div>
+</footer>
+
+</div>
+
+<script src="js/seam.js"></script>
+<script src="js/site.js"></script>
+<script src="js/parts.js"></script>
+<script>
+(function () {
+  "use strict";
+  var P = {"s":"BWMln8ThfPMY4D7oqyEC4w==","v":"T+oynnj3N1aV3VyZtfKcYI6TFM1VV6h9j0g5Th7LWBg=","n":600000,"k":"lock:BWMln8ThfPMY"};
+  var root = document.documentElement;
+  function bytes(b64) { var s = atob(b64), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+  function b64(a) { var s = ""; for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); }
+  function utf8(s) { return new TextEncoder().encode(s); }
+  function mark(raw) { return crypto.subtle.digest("SHA-256", raw).then(function (d) { return b64(new Uint8Array(d)); }); }
+  function derive(password) {
+    return crypto.subtle.importKey("raw", utf8(password), "PBKDF2", false, ["deriveBits"]).then(function (base) {
+      return crypto.subtle.deriveBits({ name: "PBKDF2", salt: bytes(P.s), iterations: P.n, hash: "SHA-256" }, base, 256);
+    }).then(function (bits) { return new Uint8Array(bits); });
+  }
+  if (!root.classList.contains("gated")) {     // open in this tab already (or a search engine): make sure a kept key is the right one
+    var kept = null;
+    try { kept = sessionStorage.getItem(P.k); } catch (err) {}
+    if (kept && window.crypto && crypto.subtle) mark(bytes(kept)).then(function (m) { if (m !== P.v) { sessionStorage.removeItem(P.k); location.reload(); } }).catch(function () {});
+    return;
+  }
+  document.body.insertAdjacentHTML("beforeend", "<div class=\"gate\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Password needed\" data-nosnippet><header class=\"nav\">\n  <div class=\"nav__inner\">\n    <a class=\"nav__name\" href=\"index.html\">Vysakh G Nair<span>Product designer</span></a>\n    <nav class=\"nav__links\" aria-label=\"Main\">\n      <a class=\"nav__link\" href=\"index.html#work\" aria-current=\"true\">Work</a>\n      <a class=\"nav__link nav__link--wide\" href=\"index.html#career\">Career</a>\n      <a class=\"nav__link\" href=\"about.html\">About</a>\n      <a class=\"nav__link\" href=\"resume.html\">Résumé</a>\n    </nav>\n  </div>\n</header><div class=\"gate__main\"><section class=\"case-hero lock\">\n  <div class=\"wrap lock__in\">\n    <div class=\"lock__about\">\n      <span class=\"case-hero__chapter\">Senpi · Pricing</span>\n      <h1>What makes someone pay <em class=\"serif-i accent\">for an AI quant?</em></h1>\n      <p class=\"lock__why\">This case study covers my current work, so it needs a password.</p>\n    </div>\n    <form class=\"lock__card\" id=\"lockForm\" novalidate>\n      <label class=\"lock__label\" for=\"lockPw\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4.5\" y=\"10.5\" width=\"15\" height=\"10\" rx=\"2.5\"/><path d=\"M8 10.5V7.8a4 4 0 0 1 8 0v2.7\"/></svg>Password</label>\n      <div class=\"lock__field\">\n        <input id=\"lockPw\" name=\"password\" type=\"password\" autocomplete=\"current-password\" autocapitalize=\"off\" autocorrect=\"off\" spellcheck=\"false\" aria-describedby=\"lockMsg\">\n        <button class=\"lock__show\" id=\"lockShow\" type=\"button\" aria-pressed=\"false\" aria-controls=\"lockPw\">Show</button>\n      </div>\n      <p class=\"lock__msg\" id=\"lockMsg\" role=\"alert\"></p>\n      <button class=\"btn lock__go\" id=\"lockGo\" type=\"submit\">Unlock <span aria-hidden=\"true\">→</span></button>\n      <noscript><p class=\"lock__nojs\">Unlocking this page needs JavaScript.</p></noscript>\n      <p class=\"lock__ask\">No password? <a href=\"mailto:vysakhnair.me@gmail.com?subject=Password%20for%20the%20Senpi%20%C2%B7%20Pricing%20case%20study\">Email me</a> and I'll send it.</p>\n    </form>\n  </div>\n</section></div><footer class=\"site-foot\">\n  <div class=\"wrap\">\n    <a class=\"site-foot__mail\" href=\"mailto:vysakhnair.me@gmail.com\">vysakhnair.me@gmail.com</a>\n    <nav aria-label=\"Footer\">\n      <a href=\"index.html#work\">All work</a>\n      <a href=\"resume.html\">Résumé</a>\n      <a href=\"about.html\">About</a>\n      <a href=\"https://paragraph.com/@designchannel/designer-of-the-week-vysakh-g-nair\" target=\"_blank\" rel=\"noopener\">Featured ↗</a>\n      <a href=\"https://www.linkedin.com/in/vysakhgnair/\" target=\"_blank\" rel=\"noopener\">LinkedIn ↗</a>\n    </nav>\n  </div>\n</footer></div>");
+  var gate = document.querySelector(".gate"), form = document.getElementById("lockForm"), input = document.getElementById("lockPw");
+  var msg = document.getElementById("lockMsg"), go = document.getElementById("lockGo"), show = document.getElementById("lockShow"), busy = false;
+  function say(text) { msg.textContent = ""; msg.textContent = text; }
+  function wrong(text) {
+    busy = false; go.disabled = false; go.firstChild.nodeValue = "Unlock ";
+    input.setAttribute("aria-invalid", "true"); say(text);
+    form.classList.remove("is-wrong"); void form.offsetWidth; form.classList.add("is-wrong");
+    input.focus(); input.select();
+  }
+  try { if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) input.focus({ preventScroll: true }); } catch (err) {}
+  if (!window.crypto || !crypto.subtle) { say("This browser can't unlock the page here. Try a current browser."); go.disabled = true; return; }
+  show.addEventListener("click", function () {
+    var on = input.type === "password";
+    input.type = on ? "text" : "password"; show.textContent = on ? "Hide" : "Show"; show.setAttribute("aria-pressed", on ? "true" : "false");
+    input.focus();
+  });
+  input.addEventListener("input", function () { if (input.getAttribute("aria-invalid")) { input.removeAttribute("aria-invalid"); msg.textContent = ""; } });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var pw = input.value.normalize("NFC").trim();
+    if (!pw) { wrong("Enter the password."); return; }
+    busy = true; go.disabled = true; go.firstChild.nodeValue = "Unlocking… "; msg.textContent = "";
+    var raw;
+    derive(pw).then(function (r) { raw = r; return mark(r); }).then(function (m) {
+      if (m !== P.v) throw new Error("no");
+      var ok = false;
+      try { sessionStorage.setItem(P.k, b64(raw)); ok = sessionStorage.getItem(P.k) === b64(raw); } catch (err) {}
+      // Load afresh, so the page starts as it would for any visitor; without storage, just lift the screen.
+      if (ok) location.reload(); else { gate.remove(); root.classList.remove("gated"); window.scrollTo(0, 0); }
+    }).catch(function () { wrong("That password didn't work. Check it and try again."); });
+  });
+})();
+</script>
+</body>
+</html>

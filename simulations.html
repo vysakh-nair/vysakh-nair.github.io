@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designing HyperSim, strategy simulations · Senpi · Vysakh G Nair</title>
+<meta name="description" content="How do you tell a good strategy from a lucky one? Case study: HyperSim tests every variation with virtual money and reads each against its original.">
+<!-- seo -->
+<meta name="author" content="Vysakh G Nair">
+<link rel="canonical" href="https://vysakh-nair.github.io/simulations.html">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Vysakh G Nair">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://vysakh-nair.github.io/simulations.html">
+<meta property="og:title" content="Designing HyperSim, strategy simulations · Senpi · Vysakh G Nair">
+<meta property="og:description" content="How do you tell a good strategy from a lucky one? Case study: HyperSim tests every variation with virtual money and reads each against its original.">
+<meta property="og:image" content="https://vysakh-nair.github.io/assets/og/simulations.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Senpi · HyperSim: How do you tell a good strategy from a lucky one?">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Designing HyperSim, strategy simulations · Senpi · Vysakh G Nair">
+<meta name="twitter:description" content="How do you tell a good strategy from a lucky one? Case study: HyperSim tests every variation with virtual money and reads each against its original.">
+<meta name="twitter:image" content="https://vysakh-nair.github.io/assets/og/simulations.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://vysakh-nair.github.io/simulations.html#article","mainEntityOfPage":"https://vysakh-nair.github.io/simulations.html","url":"https://vysakh-nair.github.io/simulations.html","headline":"How do you tell a good strategy from a lucky one?","name":"Designing HyperSim, strategy simulations · Senpi · Vysakh G Nair","description":"How do you tell a good strategy from a lucky one? Case study: HyperSim tests every variation with virtual money and reads each against its original.","image":"https://vysakh-nair.github.io/assets/og/simulations.png","author":{"@id":"https://vysakh-nair.github.io/#person"},"creator":{"@id":"https://vysakh-nair.github.io/#person"},"publisher":{"@id":"https://vysakh-nair.github.io/#person"},"about":["Simulation","AI agents","Trading strategies","Data-dense interfaces"],"genre":"Design case study","inLanguage":"en","dateModified":"2026-12-22","isPartOf":{"@id":"https://vysakh-nair.github.io/#website"}},{"@type":"Person","@id":"https://vysakh-nair.github.io/#person","name":"Vysakh G Nair","alternateName":"Vysakh Nair","url":"https://vysakh-nair.github.io/","image":"https://vysakh-nair.github.io/assets/about/me.jpg","jobTitle":"Founding Product Designer","description":"Product designer who designs the layer between systems and people: AI agents, developer tools and financial products.","worksFor":{"@type":"Organization","name":"Senpi"},"address":{"@type":"PostalAddress","addressLocality":"Bangalore","addressCountry":"IN"},"knowsAbout":["Product design","User experience design","Interaction design","AI agents","Developer tools","Financial products"],"sameAs":["https://www.linkedin.com/in/vysakhgnair/","https://github.com/vysakh-nair"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vysakh G Nair","item":"https://vysakh-nair.github.io/"},{"@type":"ListItem","position":2,"name":"Senpi · HyperSim","item":"https://vysakh-nair.github.io/simulations.html"}]}]}</script>
+<!-- /seo -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/core.css">
+<link rel="stylesheet" href="css/parts.css">
+<link rel="stylesheet" href="css/case.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0c0e'/><path d='M22 0h36v100H22A22 22 0 0 1 0 78V22A22 22 0 0 1 22 0z' fill='%23ffd231'/><rect x='55' width='6' height='100' fill='%23fff'/></svg>">
+<script>(function(){var d=document.documentElement,q=location.search;d.classList.remove("no-js");d.classList.add("js");if(/[?&]draft\b/.test(q))d.classList.add("draft");var all=/[?&]all\b/.test(q);if(all)d.classList.add("all");try{if(!all&&!sessionStorage.getItem("seamIntro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("intro")}catch(e){}window.__seamFailsafe=setTimeout(function(){d.classList.remove("intro");d.classList.add("no-seam")},4000)})();</script>
+<!-- gate -->
+<style>
+html.gated { overflow: hidden; }
+html.gated body > :not(.gate) { visibility: hidden !important; }
+.gate { position: fixed; inset: 0; z-index: 2147483000; overflow: auto; overscroll-behavior: contain; background: var(--canvas, #fff); color: var(--ink); }
+.gate .nav { right: 0 !important; }
+/* the lock: the case study's own opening plate, with a form where the story would start */
+html.lock-wait .lock__card { visibility: hidden; }
+.lock { display: flex; align-items: center; min-height: min(74vh, 760px); margin-bottom: clamp(30px, 4vw, 56px); }
+.lock__in { width: 100%; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 420px); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.lock .case-hero__chapter { display: block; }
+.lock h1 { font-size: clamp(34px, 4.6vw, 76px); max-width: 12.5em; }
+.lock__why { margin-top: clamp(20px, 2.4vw, 32px); max-width: 26em; font-size: clamp(17.5px, 1.4vw, 21px); line-height: 1.45; }
+.lock__card { --p: clamp(22px, 2.4vw, 32px); padding: calc(var(--p) - 3px) var(--p) calc(var(--p) - 5px); border-radius: clamp(20px, 2vw, 28px); background: #fff; color: var(--ink); box-shadow: 0 9px 0 rgba(0, 0, 0, .3); }
+.lock__label { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 19px; font-weight: 800; line-height: 1.1; }
+.lock__label svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.lock__field { position: relative; margin-top: 14px; }
+.lock__field input {
+  width: 100%; height: 56px; padding: 0 86px 0 16px; border: 2px solid var(--ink); border-radius: 14px; background: #fff; color: var(--ink);
+  font-family: var(--text); font-size: 18px; line-height: 1; box-shadow: 0 4px 0 var(--slab-soft);
+}
+.lock__field input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 14px; }
+.lock__field input[aria-invalid="true"] { border-color: #b3261e; }
+.lock__show { position: absolute; right: 8px; top: 8px; height: 40px; padding: 0 14px; border-radius: 999px; background: var(--wash); font-family: var(--display); font-size: 14.5px; font-weight: 700; line-height: 1; }
+.lock__show:hover { background: #e6e6e1; }
+.lock__show:active { transform: translateY(1px); }
+.lock__msg { min-height: 1.45em; margin-top: 10px; font-size: 15px; font-weight: 600; line-height: 1.45; color: #b3261e; }
+.lock__go { width: 100%; justify-content: center; margin-top: 8px; border: 0; }
+.lock__go[disabled] { opacity: .7; cursor: progress; transform: none; }
+.lock__ask { margin-top: 20px; font-size: 15px; line-height: 1.4; color: var(--ink-70); }
+.lock__ask a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+.lock__nojs { margin-top: 14px; font-size: 15px; font-weight: 600; }
+.lock-hero .hero__foot { max-width: calc(560px + var(--gutter)); }
+.lock-hero__form { position: absolute; z-index: 2; right: var(--gutter); bottom: 56px; width: min(420px, 34vw); }
+.lock-hero .lock__card { box-shadow: 0 0 0 1px rgba(11, 11, 12, .14), -12px 12px 0 rgba(11, 11, 12, .22); }
+@media (max-width: 999px) {
+  .lock-hero { min-height: 100svh; padding-bottom: 56px; }
+  .lock-hero__form { position: static; width: auto; max-width: 460px; margin: 36px var(--gutter) 0; }
+  .lock-hero .lock__card { box-shadow: 0 0 0 1px rgba(11, 11, 12, .14), -8px 8px 0 rgba(11, 11, 12, .22); }
+}
+@keyframes lock-no { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+.lock__card.is-wrong { animation: lock-no .36s ease both; }
+@media (max-width: 900px) {
+  .lock { min-height: 0; }
+  .lock__in { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .lock__card.is-wrong { animation: none; } }
+</style>
+<script>(function(){var d=document.documentElement;try{if(/bot|crawl|spider|slurp|google-inspectiontool|chatgpt-user|perplexity|claude-user|claude-web|facebookexternalhit|bingpreview|mediapartners/i.test(navigator.userAgent)||sessionStorage.getItem("lock:BWMln8ThfPMY"))return}catch(e){}d.classList.add("gated")})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://vysakh-nair.github.io/simulations.html#webpage","url":"https://vysakh-nair.github.io/simulations.html","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":"main"}}</script>
+<!-- /gate -->
+</head>
+<body class="page page--simulations">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="layer layer--d" id="designed">
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="nav__name" href="index.html">Vysakh G Nair<span>Product designer</span></a>
+    <nav class="nav__links" aria-label="Main">
+      <a class="nav__link" href="index.html#work" aria-current="true">Work</a>
+      <a class="nav__link nav__link--wide" href="index.html#career">Career</a>
+      <a class="nav__link" href="about.html">About</a>
+      <a class="nav__link" href="resume.html">Résumé</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="case-hero">
+  <div class="wrap">
+    <span class="case-hero__chapter">Senpi · HyperSim<span class="case-hero__pos">1 of 4</span></span>
+    <h1>How do you tell a good strategy <em class="serif-i accent">from a lucky one?</em></h1>
+    <p class="case-hero__standfirst">Senpi's AI agent trades for you on Hyperliquid, a derivatives exchange. The traders who can grow it don't fund a strategy they haven't tested. I designed HyperSim: every variation of an idea run on live markets with virtual money, each one read against unchanged copies of the original, and the best taken live.</p>
+    <div class="case-hero__facts">
+      <span class="kicker">2026</span>
+      <span class="kicker">New product line</span>
+      <span class="kicker kicker--status">New · early numbers</span>
+    </div>
+    <div class="reel" data-reel>
+      <ul class="reel__track" aria-label="Screens from this project">
+    <li class="reel__item reel__item--web" style="--ar:1.6"><img src="assets/fresh/senpi-sims/landing.webp" width="2880" height="1800" alt="Landing page: profit curves with one going live, above “Your AI Quant.”" decoding="async"></li>
+    <li class="reel__item reel__item--web" style="--ar:1.6"><img src="assets/fresh/senpi-sims/sims-table.webp" width="2880" height="1800" alt="Your strategies, Simulations tab: one idea&#x27;s variants in a table, each with a vs original result" decoding="async"></li>
+    <li class="reel__item reel__item--web" style="--ar:1.6"><img src="assets/fresh/senpi-sims/sim-detail.webp" width="2880" height="2132" alt="A simulation&#x27;s page, Penguin v43: account value, a P&amp;L chart, sharpe, drawdown, win rate and costs, with Take it live and Fork, and the scan panel beside it" decoding="async" loading="lazy"></li>
+    <li class="reel__item reel__item--web" style="--ar:1.6"><img src="assets/fresh/senpi-sims/approval-full.webp" width="2880" height="1800" alt="The approval in Senpi’s chat on the web: the agent’s plan, a strategy package of four files, and the card Start 5 simulations? with control plus 4 variations and the credits an hour" decoding="async" loading="lazy"></li>
+    <li class="reel__item reel__item--phone" style="--ar:0.4621"><img src="assets/fresh/senpi-sims/app/vs-help.webp" width="1170" height="2532" alt="vs original in the app: this sim +17.7%, three copies of the original −26.2% to −9.4%, beat the best copy by 27.1%, and what each result means" decoding="async" loading="lazy"></li>
+    <li class="reel__item reel__item--web" style="--ar:1.6"><img src="assets/fresh/senpi-sims/explorer.webp" width="2880" height="1800" alt="Discover, HyperSim tab: running and all-time counts, filters including Built with, and everyone&#x27;s simulations on one chart" decoding="async" loading="lazy"></li>
+      </ul>
+      <div class="reel__ctl"><button type="button" class="reel__btn reel__prev" aria-label="Previous screens"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" class="reel__btn reel__next" aria-label="Next screens"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></div>
+    </div>
+    <div class="scope rv">
+      <div><span class="kicker">Role</span><p>Founding product designer · only designer</p></div>
+      <div><span class="kicker">Owned</span><p>HyperSim · strategy pages · credits · landing</p></div>
+      <div><span class="kicker">Worked with</span><p>Founders · engineering · growth</p></div>
+      <div><span class="kicker">Scope</span><p>Web and mobile app</p></div>
+    </div>
+    <figure class="fig fig--stack rv" data-stack style="margin-top:44px;--box:1.6000">
+      <div class="shot shot--stack">
+        <div class="stack stack--l">
+          <div class="stack__screen">
+            <img class="stack__base" src="assets/fresh/senpi-sims/sims-table.webp" width="2880" height="1800" alt="Your strategies, Simulations tab: one idea's variants in a table, each with a vs original result" loading="lazy">
+            <i class="stack__hole" style="left:53.19%;top:15.22%;width:8.26%;height:4.89%"></i>
+            <i class="stack__hole" style="left:19.86%;top:21.22%;width:19.79%;height:3.56%"></i>
+            <i class="stack__hole" style="left:22.22%;top:38.67%;width:38.33%;height:7.11%"></i>
+          </div>
+          <svg class="stack__lines" viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M228.8,261.4 H429.5 Q435.6,261.4 435.6,267.5 V267.5 Q435.6,273.7 441.7,273.7 H1075.8"/><circle cx="1075.8" cy="273.7" r="5.5"/><path d="M292.8,456.2 H441.4 Q450.4,456.2 450.4,447.2 V320.0 Q450.4,311.0 459.4,311.0 H702.4"/><circle cx="702.4" cy="311.0" r="5.5"/><path d="M420.8,644.1 H456.2 Q465.2,644.1 465.2,635.1 V454.6 Q465.2,445.6 474.2,445.6 H728.9"/><circle cx="728.9" cy="445.6" r="5.5"/></svg>
+        </div>
+      </div>
+      <div class="stack__bar">
+        <figcaption>Every variant ranked, and read against its original.</figcaption>
+        <button class="stack__toggle" type="button" aria-pressed="false"><i aria-hidden="true"></i><span class="off">Lift the parts</span><span class="on">Put them back</span></button>
+      </div>
+      <ol class="stack__parts stack__parts--l">
+        <li class="part" style="--x:0.30%;--y:22.00%;--w:14.00%;--ar:2.7045;--tx:52.894cqw;--ty:-4.236cqw;--k:0.5903;--tw:185.71;--n:0">
+          <span class="part__img" role="img" aria-label="Ranked on Sharpe" style="background-image:url(assets/fresh/senpi-sims/sims-table.webp);background-size:1210.084% auto;background-position:57.986% 16.005%"></span>
+          <p class="part__tag"><b>Ranked on Sharpe</b>Return for the risk taken. Ranking on return alone rewards luck.</p>
+        </li>
+        <li class="part" style="--x:0.30%;--y:44.00%;--w:18.00%;--ar:8.9063;--tx:19.561cqw;--ty:-14.236cqw;--k:1.0995;--tw:144.44;--n:1">
+          <span class="part__img" role="img" aria-label="The cost stays in view" style="background-image:url(assets/fresh/senpi-sims/sims-table.webp);background-size:505.263% auto;background-position:24.762% 22.005%"></span>
+          <p class="part__tag"><b>The cost stays in view</b>“112 running · 1,825 credits/h”, above the list.</p>
+        </li>
+        <li class="part" style="--x:0.30%;--y:62.00%;--w:26.00%;--ar:8.625;--tx:21.922cqw;--ty:-14.583cqw;--k:1.4744;--tw:100.00;--n:2">
+          <span class="part__img" role="img" aria-label="Against its own original" style="background-image:url(assets/fresh/senpi-sims/sims-table.webp);background-size:260.870% auto;background-position:36.036% 41.627%"></span>
+          <p class="part__tag"><b>Against its own original</b>Three unchanged copies run beside the variants. “Beat by 1.1%” means it beat the best copy.</p>
+        </li>
+      </ol>
+    </figure>
+  </div>
+  <template class="brief brief--case" data-box=".shot">
+    <p class="brief__k">The reasoning · Senpi · HyperSim</p>
+    <dl>
+      <div><dt>Problem</dt><dd>The traders who can grow Senpi are professionals and small firms. They trade on Hyperliquid directly, and a 0% fee alone wasn't a reason to come.</dd></div>
+      <div><dt>Evidence</dt><dd>Across many interviews the clearest ask was paper trading: test a strategy with virtual money first.</dd></div>
+      <div><dt>Decision</dt><dd>Simulate every variation of an idea at once on live markets, and read each one against copies of the original so luck doesn't pass for skill.</dd></div>
+      <div><dt>Trade-off</dt><dd>We don't compete on execution speed. We chose scale, and a fair read of what scale produces.</dd></div>
+      <div><dt>Result</dt><dd>320 completed simulations from 64 distinct accounts; 21 of 64 accounts (32.8%) returned within a 30-day window. Early usage.</dd></div>
+    </dl>
+  </template>
+</section>
+
+<nav class="case-toc" aria-label="On this page">
+  <div class="wrap">
+    <span class="case-toc__k">On this page</span>
+    <a href="#shift">The shift</a>
+    <a href="#luck">Skill or luck</a>
+    <a href="#code">Code from other AIs</a>
+    <a href="#public">Public by default</a>
+    <a href="#agent">The agent</a>
+    <a href="#around">Around it</a>
+    <a href="#misses">What didn't go to plan</a>
+    <a href="#results">Results</a>
+  </div>
+</nav>
+
+<!-- ================= 01 THE SHIFT ================= -->
+<section id="shift" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">01 — The shift</p>
+    <h2>The traders who could grow Senpi didn't need another place to trade.</h2>
+    <div class="case-body">
+      <p>Professionals and large accounts trade on Hyperliquid directly, to skip app fees. Taking our fee to 0% removed a reason to stay away, but it wasn't a reason to come. We went looking for one.</p>
+    </div>
+    <div class="trust-grid" style="margin-top:40px">
+      <div class="trust-item rv"><span class="kicker">Who we met</span><h3>Small and mid-sized firms</h3><p>And solo professionals. Not the largest desks: they buy raw execution speed, which was never our strength.</p></div>
+      <div class="trust-item rv"><span class="kicker">What they asked for</span><h3>Paper trading, first</h3><p>The clearest answer across many interviews: let me run a strategy with virtual money before I commit real funds.</p></div>
+      <div class="trust-item rv"><span class="kicker">Where else it came from</span><h3>Our own support inbox</h3><p>The same request kept arriving from inside the product, from retail users as well as professionals.</p></div>
+      <div class="trust-item rv"><span class="kicker">The gap</span><h3>Nowhere to do it</h3><p>As far as we could find, Hyperliquid traders had no place to test a strategy at live prices without funding it.</p></div>
+    </div>
+    <div class="xlate rv" style="margin-top:40px">
+      <div class="xlate-row"><b>Speed</b><i>→</i><span>The established paper-trading tools already win there. We wouldn't.</span></div>
+      <div class="xlate-row"><b style="color:var(--accent)">Chosen</b><i>→</i><span><strong style="color:var(--ink)">Scale, with AI on top.</strong> Hundreds of variations of an idea at once, and an agent that reads the results.</span></div>
+    </div>
+    <p class="rv" style="margin-top:24px;color:var(--ink-50);font-size:15px">The founders made the call. I was in the discussions throughout, and designed the product it became.</p>
+  </div>
+</section>
+
+<!-- ================= 02 SKILL OR LUCK ================= -->
+<section id="luck" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">02 — Skill or luck</p>
+    <h2>Run eighty variants and one will lead by chance.</h2>
+    <p class="dec-intro">Ranking on Sharpe instead of return helped, but it couldn't say whether the leader was any good. So a batch runs three unchanged copies of the original beside the variants, and every variant is read against them.</p>
+    <ul class="changes rv" style="margin-top:36px">
+      <li><div><b>Three words, the numbers on hover.</b><p>Beat by 1.1%, No clear edge, or Behind. The tooltip shows the variant's return, the copies' range and the gap.</p></div></li>
+      <li><div><b>The copies are the yardstick.</b><p>They count once and are never ranked.</p></div></li>
+      <li><div><b>Rank lives on the variant's page.</b><p>“7th of 60 in its batch”, next to the range of the copies.</p></div></li>
+    </ul>
+    <figure class="fig lt rv" data-on="light" style="margin-top:36px">
+      <div class="lt__top"><div class="seg" role="radiogroup" aria-label="Light or dark theme"><button type="button" role="radio" class="seg__b" aria-checked="true" data-theme="light">Light</button><button type="button" role="radio" class="seg__b" aria-checked="false" data-theme="dark" tabindex="-1">Dark</button></div></div>
+      <div class="duo" style="--K:28.61px;--R:2.0621;--gap:20px"><div class="duo__row">
+        <div class="duo__i shot" style="--r:1.6000;--p:0px"><span class="duo__in"><img class="tw__l" src="assets/fresh/senpi-sims/sims-table.webp" width="2880" height="1800" alt="Simulations table on the web with a vs original column: Beat by 1.1%, No clear edge, Beat by 3.0%" loading="lazy"><img class="tw__d" src="assets/fresh/senpi-sims/dark/sims-table.webp" width="2880" height="1800" alt="Simulations table on the web with a vs original column, dark theme" loading="lazy"></span></div>
+        <div class="duo__i ph" style="--r:0.4621;--p:8px"><span class="duo__in"><img class="tw__l" src="assets/fresh/senpi-sims/app/vs-help.webp" width="1170" height="2532" alt="vs original in the app: this sim +17.7%, three copies of the original −26.2% to −9.4%, beat the best copy by 27.1%, and what each result means" loading="lazy"><img class="tw__d" src="assets/fresh/senpi-sims/app-dark/vs-help.webp" width="1170" height="2532" alt="vs original in the app, dark theme" loading="lazy"></span></div>
+      </div></div>
+      <figcaption>The column on the web, and what it means in the app.</figcaption>
+    </figure>
+    <figure class="fig rv" style="margin-top:40px">
+      <div class="shot"><img src="assets/fresh/senpi-sims/detail-vs.webp" width="1432" height="266" alt="Overview of one variant: 7th of 60 in its batch, three copies of the original running side by side at +0.0% to +1.0%, and this one beat the best copy by 1.1%" loading="lazy"></div>
+      <figcaption>On the variant's own page.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 03 CODE FROM OTHER AIS ================= -->
+<section id="code" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">03 — Code from other AIs</p>
+    <h2>Strategies started arriving as code we didn't write.</h2>
+    <p class="dec-intro">Senpi also works inside ChatGPT, Claude, Grok and other assistants. A strategy can come from any of them as a package of files, and the trader should see what will run before it starts.</p>
+    <ul class="changes rv" style="margin-top:36px">
+      <li><div><b>Every file, in plain words.</b><p>What each one does, a tap to read the code, and Ask Senpi about this file.</p></div></li>
+      <li><div><b>Starting is a quote.</b><p>“Control + 4 variations”, virtual money, and the credits an hour next to zero for live trading.</p></div></li>
+      <li><div><b>Built with, on every public HyperSim.</b><p>A label and a filter for the assistant that wrote it.</p></div></li>
+    </ul>
+    <figure class="fig rv" style="margin-top:36px">
+      <div class="duo" style="--K:20px;--R:1.9100;--gap:20px"><div class="duo__row">
+        <div class="duo__i shot" style="--r:1.2889;--p:0px"><span class="duo__in"><img src="assets/fresh/senpi-sims/approval.webp" width="1392" height="1080" alt="A strategy package of four files, each described in plain words, above the card Start 5 simulations?: control plus 4 variations, HyperSim 50 credits an hour, live trading 0 credits an hour" loading="lazy"></span></div>
+        <div class="duo__i shot" style="--r:0.6211;--p:0px"><span class="duo__in"><img src="assets/fresh/senpi-sims/code-viewer.webp" width="1118" height="1800" alt="The package's scan.py open in a code viewer, with Ask Senpi about this file" loading="lazy"></span></div>
+      </div></div>
+      <figcaption>The package, the quote, and a file opened.</figcaption>
+    </figure>
+    <figure class="fig lt rv" data-on="light" style="margin-top:40px">
+      <div class="lt__top"><div class="seg" role="radiogroup" aria-label="Light or dark theme"><button type="button" role="radio" class="seg__b" aria-checked="true" data-theme="light">Light</button><button type="button" role="radio" class="seg__b" aria-checked="false" data-theme="dark" tabindex="-1">Dark</button></div></div>
+      <div class="duo" style="--K:28.61px;--R:1.1689;--gap:20px"><div class="duo__row">
+        <div class="duo__i shot" style="--r:0.7068;--p:0px"><span class="duo__in"><img class="tw__l" src="assets/fresh/senpi-sims/built.webp" width="540" height="764" alt="Built with filter on Discover: Samurai, Claude, ChatGPT, Grok, Hermes, Muse" loading="lazy"><img class="tw__d" src="assets/fresh/senpi-sims/dark/built.webp" width="540" height="764" alt="Built with filter on Discover, dark theme" loading="lazy"></span></div>
+        <div class="duo__i ph" style="--r:0.4621;--p:8px"><span class="duo__in"><img class="tw__l" src="assets/fresh/senpi-sims/app/built.webp" width="1170" height="2532" alt="Built with filter in the app, as a sheet over Discover" loading="lazy"><img class="tw__d" src="assets/fresh/senpi-sims/app-dark/built.webp" width="1170" height="2532" alt="Built with filter in the app, dark theme" loading="lazy"></span></div>
+      </div></div>
+      <figcaption>Discover, filtered by the assistant that built the strategy.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 04 PUBLIC BY DEFAULT ================= -->
+<section id="public" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">04 — Public by default</p>
+    <h2>Every HyperSim is in the open, losers included.</h2>
+    <p class="dec-intro">Discover shows what Senpi users simulated, with the median drawn through the field, so a winner is read against everyone else's. Privacy is a plan perk, and private results still count.</p>
+    <ul class="changes rv" style="margin-top:36px">
+      <li><div><b>Public under a username.</b><p>“On Discover as …”, editable, above your own list.</p></div></li>
+      <li><div><b>Private comes with Advanced and Quant.</b><p>A private HyperSim still ranks on the leaderboard, with no name, settings or details.</p></div></li>
+    </ul>
+    <figure class="fig lt rv" data-on="light" style="margin-top:36px">
+      <div class="lt__top"><div class="seg" role="radiogroup" aria-label="Light or dark theme"><button type="button" role="radio" class="seg__b" aria-checked="true" data-theme="light">Light</button><button type="button" role="radio" class="seg__b" aria-checked="false" data-theme="dark" tabindex="-1">Dark</button></div></div>
+      <div class="duo" style="--K:28.61px;--R:1.9557;--gap:20px"><div class="duo__row">
+        <div class="duo__i shot" style="--r:1.4936;--p:0px"><span class="duo__in"><img class="tw__l" src="assets/fresh/senpi-sims/private.webp" width="932" height="624" alt="Private HyperSims dialog: come with Advanced and Quant, results still show on the leaderboard under your username with no name, settings or details" loading="lazy"><img class="tw__d" src="assets/fresh/senpi-sims/dark/private.webp" width="932" height="624" alt="Private HyperSims dialog, dark theme" loading="lazy"></span></div>
+        <div class="duo__i ph" style="--r:0.4621;--p:8px"><span class="duo__in"><img class="tw__l" src="assets/fresh/senpi-sims/app/private.webp" width="1170" height="2532" alt="Private HyperSims in the app, opened from Keep all private" loading="lazy"><img class="tw__d" src="assets/fresh/senpi-sims/app-dark/private.webp" width="1170" height="2532" alt="Private HyperSims in the app, dark theme" loading="lazy"></span></div>
+      </div></div>
+      <figcaption>The same answer on both: what private means, and which plans include it.</figcaption>
+    </figure>
+    <figure class="fig rv" style="margin-top:40px">
+      <div class="shot"><img src="assets/fresh/senpi-sims/explorer.webp" width="2880" height="1800" alt="Discover, HyperSim tab: running and all-time counts, filters including Built with, and everyone's simulations on one chart" loading="lazy"></div>
+      <figcaption>Where 80% of simulations landed, the median, and the top fifteen.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 05 THE AGENT ================= -->
+<section id="agent" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">05 — The agent</p>
+    <h2>Eighty variants is a research question. The agent answers it.</h2>
+    <ul class="changes rv" style="margin-top:36px">
+      <li><div><b>Senpi's read sits above the data.</b><p>What matters most, the robust zone and the leader, one sentence each. Then the next moves as buttons.</p></div></li>
+      <li><div><b>It calls out a lucky leader.</b><p>“v36 leads with Sharpe 5.26 over 32 trades, but its neighbours have a median of 0.6. Treat it as unconfirmed.”</p></div></li>
+      <li><div><b>The dashboard hands off to the agent.</b><p>Compare, Take it live and Ask Senpi write the request into the agent panel, where the trader confirms it.</p></div></li>
+    </ul>
+    <div style="margin-top:36px">
+      <div class="proto rv" data-proto="senpi-simulations" data-min="760" data-title="Senpi HyperSim, clickable prototype" style="--ar:1440/900;max-width:1440px">
+        <div class="proto__bar"><span class="proto__ctl"><button type="button" class="proto__skip">Skip to the table</button><button type="button" class="proto__back" disabled>Back</button><button type="button" class="proto__reset" disabled>Start over</button><button type="button" class="proto__full" aria-haspopup="dialog"><svg class="proto__xi" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg>Expand</button></span></div>
+        <div class="proto__frame"><a class="proto__still" href="proto/senpi-simulations/index.html"><img src="proto/senpi-simulations/img/start.webp" alt="A new chat with Senpi and Get started, whose last step is Help me choose a trading strategy" loading="lazy"></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 AROUND IT ================= -->
+<section id="around" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">06 — Around it</p>
+    <h2>HyperSim changed what people pay for, and what the front door says.</h2>
+    <ul class="changes rv" style="margin-top:36px">
+      <li><div><b>Credits replaced dollar balances.</b><p>One pool pays for AI chat and for HyperSims.</p></div></li>
+      <li><div><b>Plans differ on the cost of a credit.</b><p>Price, credits, rate. No feature checklists.</p></div></li>
+      <li><div><b>It tells you when something happens.</b><p>The first HyperSim asks for an email; the app asks to send a push when one trades.</p></div></li>
+    </ul>
+    <figure class="fig rv" style="margin-top:20px">
+      <div class="shot"><img src="assets/senpi-sims/pricing.webp" alt="Plans page: pay as you go, Pro, Advanced and Quant, priced in credits" loading="lazy"></div>
+      <figcaption>Four ways to pay.</figcaption>
+    </figure>
+    <ul class="changes rv" style="margin-top:40px">
+      <li><div><b>“Simulates thousands of strategies. Runs the winners live.”</b><p>The landing page leads with the simulation, drawn as profit curves with the best one going live.</p></div></li>
+    </ul>
+    <figure class="fig rv" style="margin-top:20px">
+      <div class="shot"><img src="assets/fresh/senpi-sims/landing.webp" width="2880" height="1800" alt="Landing page: profit curves with one going live, above “Your AI Quant.”" loading="lazy"></div>
+      <figcaption>Many curves; the strongest go live.</figcaption>
+    </figure>
+    <div class="opts opts--2 rv" style="margin-top:28px">
+      <div class="opt"><div class="shot"><img src="assets/senpi-sims/explore-sea.webp" alt="Exploration: strategies as paper boats crossing a storm" loading="lazy"></div><span class="opt__tag">Paper boats</span><p class="opt__why">Memorable, but the product got lost in the metaphor.</p></div>
+      <div class="opt"><div class="shot"><img src="assets/senpi-sims/explore-sand.webp" alt="Exploration: simulations piling into a bell curve" loading="lazy"></div><span class="opt__tag">Sand table</span><p class="opt__why">Accurate, and a little cold.</p></div>
+      <div class="opt"><div class="shot"><img src="assets/senpi-sims/explore-tree.webp" alt="Exploration: one idea branching into every variation" loading="lazy"></div><span class="opt__tag">Recipe tree</span><p class="opt__why">Explained variants well and outcomes poorly.</p></div>
+      <div class="opt"><div class="shot"><img src="assets/senpi-sims/explore-candles.webp" alt="Exploration: a field of candles with winners in green" loading="lazy"></div><span class="opt__tag">Candle field</span><p class="opt__why">The other finalist, built to full fidelity.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 WHAT DIDN'T GO TO PLAN ================= -->
+<section id="misses" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">07 — What didn't go to plan</p>
+    <h2>Two things we promised too early.</h2>
+    <div class="misses">
+      <article class="miss rv">
+        <span class="kicker">Pricing</span>
+        <h3>“≈ 500 simulations” on every plan</h3>
+        <ol>
+          <li><span>The bet</span><p>Translate credits into a number of simulations, so each plan is easy to picture.</p></li>
+          <li><span>What happened</span><p>A simulation costs credits for as long as it runs, so the count depends on the trader. It wasn't a number we could keep.</p></li>
+          <li><span>What we did</span><p>Took the counts out. Plans state credits and the rate, and the running cost shows above the list.</p></li>
+        </ol>
+      </article>
+      <article class="miss rv">
+        <span class="kicker">Discover</span>
+        <h3>A summary card floating on the chart</h3>
+        <ol>
+          <li><span>The bet</span><p>Show the hovered simulation in a card over the plot, next to the line it describes.</p></li>
+          <li><span>What happened</span><p>It covered the curves people were trying to compare.</p></li>
+          <li><span>What we did</span><p>Moved it to a flat strip under the chart. The plot stays clear.</p></li>
+        </ol>
+      </article>
+    </div>
+    <p class="pull miss-rule rv">Don't print a number <em>you can't keep.</em></p>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="results" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">Results</p>
+    <h2>Early numbers.</h2>
+    <p class="rv public-only" style="margin-top:20px;color:var(--ink-70)">HyperSim is new. These are early usage figures, not an effect of the design. Not measured yet: simulations taken live, and professional accounts paying.</p>
+    <div class="case-end__metrics rv" style="margin-top:28px">
+      <div class="metric"><span class="metric__big">320</span><span class="metric__label">completed simulations from 64 distinct accounts</span><span class="metric__note">Early usage.</span></div>
+      <div class="metric"><span class="metric__big">21 of 64</span><span class="metric__label">accounts (32.8%) returned within a 30-day window</span><span class="metric__note">Early usage.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REFLECTION ================= -->
+<section id="reflection" class="case-end">
+  <div class="wrap">
+    <p class="case-label">What I learned</p>
+    <h2>Scale makes winners. It also makes lucky ones.</h2>
+    <p>They asked for paper trading. We couldn't be the fastest, so scale became the product. Then scale made its own problem: with enough variants, one always looks brilliant. Reading each against its original is what let a trader believe the table.</p>
+    <p class="case-also">More from Senpi: <a href="senpi.html">Trust</a>.</p>
+  </div>
+</section>
+
+<nav class="case-nav" aria-label="Case studies">
+  <div class="wrap">
+    <span></span>
+    <a href="index.html#work">All work</a>
+  </div>
+</nav>
+
+<a class="next-chapter" href="senpi.html">
+  <div class="wrap">
+    <span class="kicker">Next: Senpi · Trust</span>
+    <h2>How do you make AI trustworthy when it controls&nbsp;money?&nbsp;→</h2>
+  </div>
+</a>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <a class="site-foot__mail" href="mailto:vysakhnair.me@gmail.com">vysakhnair.me@gmail.com</a>
+    <nav aria-label="Footer">
+      <a href="index.html#work">All work</a>
+      <a href="resume.html">Résumé</a>
+      <a href="about.html">About</a>
+      <a href="https://paragraph.com/@designchannel/designer-of-the-week-vysakh-g-nair" target="_blank" rel="noopener">Featured ↗</a>
+      <a href="https://www.linkedin.com/in/vysakhgnair/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </nav>
+  </div>
+</footer>
+
+</div>
+
+<script src="js/seam.js"></script>
+<script src="js/site.js"></script>
+<script src="js/parts.js"></script>
+<script>
+(function () {
+  "use strict";
+  var P = {"s":"BWMln8ThfPMY4D7oqyEC4w==","v":"T+oynnj3N1aV3VyZtfKcYI6TFM1VV6h9j0g5Th7LWBg=","n":600000,"k":"lock:BWMln8ThfPMY"};
+  var root = document.documentElement;
+  function bytes(b64) { var s = atob(b64), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+  function b64(a) { var s = ""; for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); }
+  function utf8(s) { return new TextEncoder().encode(s); }
+  function mark(raw) { return crypto.subtle.digest("SHA-256", raw).then(function (d) { return b64(new Uint8Array(d)); }); }
+  function derive(password) {
+    return crypto.subtle.importKey("raw", utf8(password), "PBKDF2", false, ["deriveBits"]).then(function (base) {
+      return crypto.subtle.deriveBits({ name: "PBKDF2", salt: bytes(P.s), iterations: P.n, hash: "SHA-256" }, base, 256);
+    }).then(function (bits) { return new Uint8Array(bits); });
+  }
+  if (!root.classList.contains("gated")) {     // open in this tab already (or a search engine): make sure a kept key is the right one
+    var kept = null;
+    try { kept = sessionStorage.getItem(P.k); } catch (err) {}
+    if (kept && window.crypto && crypto.subtle) mark(bytes(kept)).then(function (m) { if (m !== P.v) { sessionStorage.removeItem(P.k); location.reload(); } }).catch(function () {});
+    return;
+  }
+  document.body.insertAdjacentHTML("beforeend", "<div class=\"gate\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Password needed\" data-nosnippet><header class=\"nav\">\n  <div class=\"nav__inner\">\n    <a class=\"nav__name\" href=\"index.html\">Vysakh G Nair<span>Product designer</span></a>\n    <nav class=\"nav__links\" aria-label=\"Main\">\n      <a class=\"nav__link\" href=\"index.html#work\" aria-current=\"true\">Work</a>\n      <a class=\"nav__link nav__link--wide\" href=\"index.html#career\">Career</a>\n      <a class=\"nav__link\" href=\"about.html\">About</a>\n      <a class=\"nav__link\" href=\"resume.html\">Résumé</a>\n    </nav>\n  </div>\n</header><div class=\"gate__main\"><section class=\"case-hero lock\">\n  <div class=\"wrap lock__in\">\n    <div class=\"lock__about\">\n      <span class=\"case-hero__chapter\">Senpi · HyperSim</span>\n      <h1>How do you tell a good strategy <em class=\"serif-i accent\">from a lucky one?</em></h1>\n      <p class=\"lock__why\">This case study covers my current work, so it needs a password.</p>\n    </div>\n    <form class=\"lock__card\" id=\"lockForm\" novalidate>\n      <label class=\"lock__label\" for=\"lockPw\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4.5\" y=\"10.5\" width=\"15\" height=\"10\" rx=\"2.5\"/><path d=\"M8 10.5V7.8a4 4 0 0 1 8 0v2.7\"/></svg>Password</label>\n      <div class=\"lock__field\">\n        <input id=\"lockPw\" name=\"password\" type=\"password\" autocomplete=\"current-password\" autocapitalize=\"off\" autocorrect=\"off\" spellcheck=\"false\" aria-describedby=\"lockMsg\">\n        <button class=\"lock__show\" id=\"lockShow\" type=\"button\" aria-pressed=\"false\" aria-controls=\"lockPw\">Show</button>\n      </div>\n      <p class=\"lock__msg\" id=\"lockMsg\" role=\"alert\"></p>\n      <button class=\"btn lock__go\" id=\"lockGo\" type=\"submit\">Unlock <span aria-hidden=\"true\">→</span></button>\n      <noscript><p class=\"lock__nojs\">Unlocking this page needs JavaScript.</p></noscript>\n      <p class=\"lock__ask\">No password? <a href=\"mailto:vysakhnair.me@gmail.com?subject=Password%20for%20the%20Senpi%20%C2%B7%20HyperSim%20case%20study\">Email me</a> and I'll send it.</p>\n    </form>\n  </div>\n</section></div><footer class=\"site-foot\">\n  <div class=\"wrap\">\n    <a class=\"site-foot__mail\" href=\"mailto:vysakhnair.me@gmail.com\">vysakhnair.me@gmail.com</a>\n    <nav aria-label=\"Footer\">\n      <a href=\"index.html#work\">All work</a>\n      <a href=\"resume.html\">Résumé</a>\n      <a href=\"about.html\">About</a>\n      <a href=\"https://paragraph.com/@designchannel/designer-of-the-week-vysakh-g-nair\" target=\"_blank\" rel=\"noopener\">Featured ↗</a>\n      <a href=\"https://www.linkedin.com/in/vysakhgnair/\" target=\"_blank\" rel=\"noopener\">LinkedIn ↗</a>\n    </nav>\n  </div>\n</footer></div>");
+  var gate = document.querySelector(".gate"), form = document.getElementById("lockForm"), input = document.getElementById("lockPw");
+  var msg = document.getElementById("lockMsg"), go = document.getElementById("lockGo"), show = document.getElementById("lockShow"), busy = false;
+  function say(text) { msg.textContent = ""; msg.textContent = text; }
+  function wrong(text) {
+    busy = false; go.disabled = false; go.firstChild.nodeValue = "Unlock ";
+    input.setAttribute("aria-invalid", "true"); say(text);
+    form.classList.remove("is-wrong"); void form.offsetWidth; form.classList.add("is-wrong");
+    input.focus(); input.select();
+  }
+  try { if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) input.focus({ preventScroll: true }); } catch (err) {}
+  if (!window.crypto || !crypto.subtle) { say("This browser can't unlock the page here. Try a current browser."); go.disabled = true; return; }
+  show.addEventListener("click", function () {
+    var on = input.type === "password";
+    input.type = on ? "text" : "password"; show.textContent = on ? "Hide" : "Show"; show.setAttribute("aria-pressed", on ? "true" : "false");
+    input.focus();
+  });
+  input.addEventListener("input", function () { if (input.getAttribute("aria-invalid")) { input.removeAttribute("aria-invalid"); msg.textContent = ""; } });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var pw = input.value.normalize("NFC").trim();
+    if (!pw) { wrong("Enter the password."); return; }
+    busy = true; go.disabled = true; go.firstChild.nodeValue = "Unlocking… "; msg.textContent = "";
+    var raw;
+    derive(pw).then(function (r) { raw = r; return mark(r); }).then(function (m) {
+      if (m !== P.v) throw new Error("no");
+      var ok = false;
+      try { sessionStorage.setItem(P.k, b64(raw)); ok = sessionStorage.getItem(P.k) === b64(raw); } catch (err) {}
+      // Load afresh, so the page starts as it would for any visitor; without storage, just lift the screen.
+      if (ok) location.reload(); else { gate.remove(); root.classList.remove("gated"); window.scrollTo(0, 0); }
+    }).catch(function () { wrong("That password didn't work. Check it and try again."); });
+  });
+})();
+</script>
+</body>
+</html>

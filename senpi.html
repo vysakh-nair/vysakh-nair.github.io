@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designing trust in an AI trading agent · Senpi · Vysakh G Nair</title>
+<meta name="description" content="How do you make AI trustworthy when it controls money? Case study: onboarding, funding and agent controls at Senpi, where funded sign-ups rose from ~1% to 11%.">
+<!-- seo -->
+<meta name="author" content="Vysakh G Nair">
+<link rel="canonical" href="https://vysakh-nair.github.io/senpi.html">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Vysakh G Nair">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://vysakh-nair.github.io/senpi.html">
+<meta property="og:title" content="Designing trust in an AI trading agent · Senpi · Vysakh G Nair">
+<meta property="og:description" content="How do you make AI trustworthy when it controls money? Case study: onboarding, funding and agent controls at Senpi, where funded sign-ups rose from ~1% to 11%.">
+<meta property="og:image" content="https://vysakh-nair.github.io/assets/og/senpi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Senpi · Trust: How do you make AI trustworthy when it controls money?">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Designing trust in an AI trading agent · Senpi · Vysakh G Nair">
+<meta name="twitter:description" content="How do you make AI trustworthy when it controls money? Case study: onboarding, funding and agent controls at Senpi, where funded sign-ups rose from ~1% to 11%.">
+<meta name="twitter:image" content="https://vysakh-nair.github.io/assets/og/senpi.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://vysakh-nair.github.io/senpi.html#article","mainEntityOfPage":"https://vysakh-nair.github.io/senpi.html","url":"https://vysakh-nair.github.io/senpi.html","headline":"How do you make AI trustworthy when it controls money?","name":"Designing trust in an AI trading agent · Senpi · Vysakh G Nair","description":"How do you make AI trustworthy when it controls money? Case study: onboarding, funding and agent controls at Senpi, where funded sign-ups rose from ~1% to 11%.","image":"https://vysakh-nair.github.io/assets/og/senpi.png","author":{"@id":"https://vysakh-nair.github.io/#person"},"creator":{"@id":"https://vysakh-nair.github.io/#person"},"publisher":{"@id":"https://vysakh-nair.github.io/#person"},"about":["AI agents","Trust in automation","Onboarding","Permissions"],"genre":"Design case study","inLanguage":"en","dateModified":"2026-12-22","isPartOf":{"@id":"https://vysakh-nair.github.io/#website"}},{"@type":"Person","@id":"https://vysakh-nair.github.io/#person","name":"Vysakh G Nair","alternateName":"Vysakh Nair","url":"https://vysakh-nair.github.io/","image":"https://vysakh-nair.github.io/assets/about/me.jpg","jobTitle":"Founding Product Designer","description":"Product designer who designs the layer between systems and people: AI agents, developer tools and financial products.","worksFor":{"@type":"Organization","name":"Senpi"},"address":{"@type":"PostalAddress","addressLocality":"Bangalore","addressCountry":"IN"},"knowsAbout":["Product design","User experience design","Interaction design","AI agents","Developer tools","Financial products"],"sameAs":["https://www.linkedin.com/in/vysakhgnair/","https://github.com/vysakh-nair"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vysakh G Nair","item":"https://vysakh-nair.github.io/"},{"@type":"ListItem","position":2,"name":"Senpi · Trust","item":"https://vysakh-nair.github.io/senpi.html"}]}]}</script>
+<!-- /seo -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/core.css">
+<link rel="stylesheet" href="css/parts.css">
+<link rel="stylesheet" href="css/case.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0c0e'/><path d='M22 0h36v100H22A22 22 0 0 1 0 78V22A22 22 0 0 1 22 0z' fill='%23ffd231'/><rect x='55' width='6' height='100' fill='%23fff'/></svg>">
+<script>(function(){var d=document.documentElement,q=location.search;d.classList.remove("no-js");d.classList.add("js");if(/[?&]draft\b/.test(q))d.classList.add("draft");var all=/[?&]all\b/.test(q);if(all)d.classList.add("all");try{if(!all&&!sessionStorage.getItem("seamIntro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("intro")}catch(e){}window.__seamFailsafe=setTimeout(function(){d.classList.remove("intro");d.classList.add("no-seam")},4000)})();</script>
+<!-- gate -->
+<style>
+html.gated { overflow: hidden; }
+html.gated body > :not(.gate) { visibility: hidden !important; }
+.gate { position: fixed; inset: 0; z-index: 2147483000; overflow: auto; overscroll-behavior: contain; background: var(--canvas, #fff); color: var(--ink); }
+.gate .nav { right: 0 !important; }
+/* the lock: the case study's own opening plate, with a form where the story would start */
+html.lock-wait .lock__card { visibility: hidden; }
+.lock { display: flex; align-items: center; min-height: min(74vh, 760px); margin-bottom: clamp(30px, 4vw, 56px); }
+.lock__in { width: 100%; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 420px); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.lock .case-hero__chapter { display: block; }
+.lock h1 { font-size: clamp(34px, 4.6vw, 76px); max-width: 12.5em; }
+.lock__why { margin-top: clamp(20px, 2.4vw, 32px); max-width: 26em; font-size: clamp(17.5px, 1.4vw, 21px); line-height: 1.45; }
+.lock__card { --p: clamp(22px, 2.4vw, 32px); padding: calc(var(--p) - 3px) var(--p) calc(var(--p) - 5px); border-radius: clamp(20px, 2vw, 28px); background: #fff; color: var(--ink); box-shadow: 0 9px 0 rgba(0, 0, 0, .3); }
+.lock__label { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 19px; font-weight: 800; line-height: 1.1; }
+.lock__label svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.lock__field { position: relative; margin-top: 14px; }
+.lock__field input {
+  width: 100%; height: 56px; padding: 0 86px 0 16px; border: 2px solid var(--ink); border-radius: 14px; background: #fff; color: var(--ink);
+  font-family: var(--text); font-size: 18px; line-height: 1; box-shadow: 0 4px 0 var(--slab-soft);
+}
+.lock__field input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 14px; }
+.lock__field input[aria-invalid="true"] { border-color: #b3261e; }
+.lock__show { position: absolute; right: 8px; top: 8px; height: 40px; padding: 0 14px; border-radius: 999px; background: var(--wash); font-family: var(--display); font-size: 14.5px; font-weight: 700; line-height: 1; }
+.lock__show:hover { background: #e6e6e1; }
+.lock__show:active { transform: translateY(1px); }
+.lock__msg { min-height: 1.45em; margin-top: 10px; font-size: 15px; font-weight: 600; line-height: 1.45; color: #b3261e; }
+.lock__go { width: 100%; justify-content: center; margin-top: 8px; border: 0; }
+.lock__go[disabled] { opacity: .7; cursor: progress; transform: none; }
+.lock__ask { margin-top: 20px; font-size: 15px; line-height: 1.4; color: var(--ink-70); }
+.lock__ask a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+.lock__nojs { margin-top: 14px; font-size: 15px; font-weight: 600; }
+.lock-hero .hero__foot { max-width: calc(560px + var(--gutter)); }
+.lock-hero__form { position: absolute; z-index: 2; right: var(--gutter); bottom: 56px; width: min(420px, 34vw); }
+.lock-hero .lock__card { box-shadow: 0 0 0 1px rgba(11, 11, 12, .14), -12px 12px 0 rgba(11, 11, 12, .22); }
+@media (max-width: 999px) {
+  .lock-hero { min-height: 100svh; padding-bottom: 56px; }
+  .lock-hero__form { position: static; width: auto; max-width: 460px; margin: 36px var(--gutter) 0; }
+  .lock-hero .lock__card { box-shadow: 0 0 0 1px rgba(11, 11, 12, .14), -8px 8px 0 rgba(11, 11, 12, .22); }
+}
+@keyframes lock-no { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+.lock__card.is-wrong { animation: lock-no .36s ease both; }
+@media (max-width: 900px) {
+  .lock { min-height: 0; }
+  .lock__in { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .lock__card.is-wrong { animation: none; } }
+</style>
+<script>(function(){var d=document.documentElement;try{if(/bot|crawl|spider|slurp|google-inspectiontool|chatgpt-user|perplexity|claude-user|claude-web|facebookexternalhit|bingpreview|mediapartners/i.test(navigator.userAgent)||sessionStorage.getItem("lock:BWMln8ThfPMY"))return}catch(e){}d.classList.add("gated")})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://vysakh-nair.github.io/senpi.html#webpage","url":"https://vysakh-nair.github.io/senpi.html","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":"main"}}</script>
+<!-- /gate -->
+</head>
+<body class="page page--senpi">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="layer layer--d" id="designed">
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="nav__name" href="index.html">Vysakh G Nair<span>Product designer</span></a>
+    <nav class="nav__links" aria-label="Main">
+      <a class="nav__link" href="index.html#work" aria-current="true">Work</a>
+      <a class="nav__link nav__link--wide" href="index.html#career">Career</a>
+      <a class="nav__link" href="about.html">About</a>
+      <a class="nav__link" href="resume.html">Résumé</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="case-hero">
+  <div class="wrap">
+    <span class="case-hero__chapter">Senpi · Trust<span class="case-hero__pos">2 of 4</span></span>
+    <h1>How do you make AI trustworthy <em class="serif-i accent">when it controls money?</em></h1>
+    <p class="case-hero__standfirst">Senpi is a trading platform where an AI agent trades for you: describe a strategy in plain English and the agent builds, funds, runs and protects it. It trades perpetual futures (“perps”: leveraged contracts with no expiry) on the Hyperliquid exchange. The more the AI could do, the less people understood it. As the founding designer, working with the founders, engineering and growth, I made autonomous trading visible, understandable and controllable.</p>
+    <div class="case-hero__facts">
+      <span class="kicker">2025–present</span>
+      <span class="kicker">Trust</span>
+      <span class="kicker kicker--status">Shipped</span>
+    </div>
+    <div class="reel" data-reel>
+      <ul class="reel__track" aria-label="Screens from this project">
+    <li class="reel__item reel__item--web" style="--ar:1.6"><img src="assets/fresh/senpi/strategy-final-opened.webp" width="2880" height="1800" alt="Senpi Strategies: total balance and a live strategy, and beside them the scan panel for the Lion strategy with an opened META position expanded to its reasoning" decoding="async"></li>
+    <li class="reel__item reel__item--phone" style="--ar:0.4621"><img src="assets/fresh/senpi/app/card-secure.webp" width="780" height="1688" alt="The deploy card in the app, Trade for real chosen: secure your wallet, authorise Senpi, add $100" decoding="async"></li>
+    <li class="reel__item reel__item--phone" style="--ar:0.4621"><img src="assets/fresh/senpi/app/fund-sheet.webp" width="780" height="1688" alt="The Fund Your Wallet sheet in the app: balance, three ways to add USDC, and the block saying the wallet and its funds stay under your control" decoding="async" loading="lazy"></li>
+    <li class="reel__item reel__item--phone" style="--ar:0.4621"><img src="assets/fresh/senpi/app/funded.webp" width="780" height="1688" alt="The deploy card with all three steps ticked: secured, authorised, funded, $100 ready, and a Deploy strategy button" decoding="async" loading="lazy"></li>
+    <li class="reel__item reel__item--web" style="--ar:1.6"><img src="assets/fresh/senpi/approval-full.webp" width="2880" height="1800" alt="The approval in Senpi’s chat on the web: after “Close my ETH position”, the agent waits on a card with asset, order type and wallet, and Deny, Allow always, Allow once" decoding="async" loading="lazy"></li>
+    <li class="reel__item reel__item--phone" style="--ar:0.4621"><img src="assets/fresh/senpi/app/scans-opened.webp" width="780" height="1688" alt="The app&#x27;s timeline filtered to Opened, with one position expanded to its signal, why it&#x27;s in, what would make it wrong, and conviction" decoding="async" loading="lazy"></li>
+    <li class="reel__item reel__item--phone" style="--ar:0.4621"><img src="assets/fresh/senpi/app/deployed.webp" width="780" height="1688" alt="The agent&#x27;s message and the Beaver Steady card marked live and deployed, with a View strategy button" decoding="async" loading="lazy"></li>
+      </ul>
+      <div class="reel__ctl"><button type="button" class="reel__btn reel__prev" aria-label="Previous screens"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" class="reel__btn reel__next" aria-label="Next screens"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></div>
+    </div>
+    <div class="case-end__metrics" style="margin-top:32px">
+      <div class="metric"><span class="metric__big">1M+</span><span class="metric__label">agent-executed trades</span><span class="metric__note">Product scale since relaunch</span></div>
+      <div class="metric"><span class="metric__big">$418M</span><span class="metric__label">trading volume</span><span class="metric__note">Product scale since relaunch</span></div>
+      <div class="metric"><span class="metric__big">~1% → 11%</span><span class="metric__label">of sign-ups funded a wallet</span><span class="metric__note">Team result</span></div>
+    </div>
+    <div class="scope rv">
+      <div><span class="kicker">Role</span><p>Founding product designer · only designer</p></div>
+      <div><span class="kicker">Owned</span><p>Product strategy · UX · interaction · visual · AI experience</p></div>
+      <div><span class="kicker">Worked with</span><p>Founders · engineering · growth</p></div>
+      <div><span class="kicker">Scope</span><p>Onboarding · funding · agent visibility &amp; control · trust model</p></div>
+    </div>
+    <figure class="fig fig--stack rv" data-stack style="margin-top:44px;--box:1.6000">
+      <div class="shot shot--stack">
+        <div class="stack stack--r">
+          <div class="stack__screen">
+            <img class="stack__base" src="assets/fresh/senpi/strategy-final-opened.webp" width="2880" height="1800" alt="Senpi Strategies: total balance and a live strategy, and beside them the scan panel for the Lion strategy with an opened META position expanded to its reasoning" loading="lazy">
+            <i class="stack__hole" style="left:72.78%;top:15.33%;width:26.67%;height:6.67%"></i>
+            <i class="stack__hole" style="left:72.29%;top:39.33%;width:27.71%;height:5.78%"></i>
+            <i class="stack__hole" style="left:73.54%;top:62.89%;width:25.21%;height:30.22%"></i>
+          </div>
+          <svg class="stack__lines" viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M1179.2,95.7 H1173.4 Q1164.4,95.7 1164.4,104.7 V271.7 Q1164.4,280.7 1155.4,280.7 H1113.8"/><circle cx="1113.8" cy="280.7" r="5.5"/><path d="M1179.2,289.1 H1158.6 Q1149.6,289.1 1149.6,298.1 V436.6 Q1149.6,445.6 1140.6,445.6 H1120.0"/><circle cx="1120.0" cy="445.6" r="5.5"/><path d="M1179.2,593.0 H1143.8 Q1134.8,593.0 1134.8,602.0 V687.0 Q1134.8,696.0 1125.8,696.0 H1106.0"/><circle cx="1106.0" cy="696.0" r="5.5"/></svg>
+        </div>
+      </div>
+      <div class="stack__bar">
+        <figcaption>The strategies page, and beside it the scan panel: what the agent opened, what it skipped, and why.</figcaption>
+        <button class="stack__toggle" type="button" aria-pressed="false"><i aria-hidden="true"></i><span class="off">Lift the parts</span><span class="on">Put them back</span></button>
+      </div>
+      <ol class="stack__parts stack__parts--r">
+        <li class="part" style="--x:73.70%;--y:6.44%;--w:25.02%;--ar:6.4000;--tx:-0.922cqw;--ty:5.559cqw;--k:1.0657;--tw:103.91;--n:0">
+          <span class="part__img" role="img" aria-label="The count sits on top" style="background-image:url(assets/fresh/senpi/strategy-final-opened.webp);background-size:375.000% auto;background-position:99.242% 16.429%"></span>
+          <p class="part__tag"><b>The count sits on top</b>opened, skipped, errors.</p>
+        </li>
+        <li class="part" style="--x:73.70%;--y:26.20%;--w:26.00%;--ar:7.6731;--tx:-1.408cqw;--ty:8.211cqw;--k:1.0657;--tw:100.00;--n:1">
+          <span class="part__img" role="img" aria-label="Waiting is shown as work" style="background-image:url(assets/fresh/senpi/strategy-final-opened.webp);background-size:360.902% auto;background-position:100.000% 41.745%"></span>
+          <p class="part__tag"><b>Waiting is shown as work</b>An empty scan is a row, with its reason.</p>
+        </li>
+        <li class="part" style="--x:73.70%;--y:45.12%;--w:23.65%;--ar:1.3346;--tx:-0.158cqw;--ty:11.108cqw;--k:1.0657;--tw:109.92;--n:2">
+          <span class="part__img" role="img" aria-label="An opened position expands" style="background-image:url(assets/fresh/senpi/strategy-final-opened.webp);background-size:396.694% auto;background-position:98.329% 90.127%"></span>
+          <p class="part__tag"><b>An opened position expands</b>to its reasoning: signal, risk gates, fill, why it's in, what would make it wrong, and conviction.</p>
+        </li>
+      </ol>
+    </figure>
+  </div>
+  <template class="brief brief--case" data-box=".shot">
+    <p class="brief__k">The reasoning · Senpi · Trust</p>
+    <dl>
+      <div><dt>Problem</dt><dd>People were asked to trust an autonomous system with money before they could see how it behaved.</dd></div>
+      <div><dt>Evidence</dt><dd>About 1% of sign-ups funded a wallet, yet nearly everyone who funded went on to trade. People were dropping before the deposit.</dd></div>
+      <div><dt>Decision</dt><dd>Make the agent visible, explain its decisions, and keep consequential actions under the user's control.</dd></div>
+      <div><dt>Trade-off</dt><dd>A curated timeline means we decide what people don't see. Showing everything had turned transparency into telemetry.</dd></div>
+      <div><dt>Result</dt><dd>Signup-to-funded rose from ~1% to 11% across the onboarding, funding and trust work.</dd></div>
+    </dl>
+  </template>
+</section>
+
+<nav class="case-toc" aria-label="On this page">
+  <div class="wrap">
+    <span class="case-toc__k">On this page</span>
+    <a href="#problem">Problem</a>
+    <a href="#funding">Funding</a>
+    <a href="#visibility">Visibility</a>
+    <a href="#control">Control</a>
+    <a href="#results">Results</a>
+    <a href="#reflection">Reflection</a>
+  </div>
+</nav>
+
+<!-- ================= PROBLEM ================= -->
+<section id="problem" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">The problem</p>
+    <h2>People could see the outcome. They couldn't see the thinking.</h2>
+    <div class="case-body">
+      <p>A trading product asks <em>“what do you want to do?”</em> An autonomous one asks <em>“what should I do for you?”</em> Scanning, evaluating and deliberately waiting all looked the same to the user: <strong style="color:var(--ink)">nothing is happening.</strong></p>
+    </div>
+    <div class="funnel rv" style="margin-top:32px">
+      <div class="funnel__row">
+        <span class="funnel__label">Signed up</span>
+        <div class="funnel__bar-wrap"><div class="funnel__bar" data-w="100%"></div><span class="funnel__val">100%</span></div>
+      </div>
+      <div class="funnel__row">
+        <span class="funnel__label">Funded</span>
+        <div class="funnel__bar-wrap"><div class="funnel__bar" data-w="1.4%"></div><span class="funnel__val">~1%</span></div>
+      </div>
+      <div class="funnel__row">
+        <span class="funnel__label">Of funded, traded</span>
+        <div class="funnel__bar-wrap"><div class="funnel__bar funnel__bar--accent" data-w="100%"></div><span class="funnel__val" style="color:var(--paper)">~100%</span></div>
+      </div>
+    </div>
+    <div class="case-body">
+      <p>Once people funded, they traded. So the drop came before the deposit, at the moment of handing money to a product they had known for five minutes. Three decisions did most of the work of closing it.</p>
+      <p class="method"><b>How to read this.</b> Funded means the person deposited money into their Senpi wallet. Traded means the agent then placed at least one trade for them.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DECISION 01 ================= -->
+<section id="funding" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">Decision 01 · Funding</p>
+    <h2>Earn trust at the deposit screen.</h2>
+    <p class="dec-intro">Funding was a QR code, an address and a row of network chips. Technically complete, and no help to someone moving real money into a product they'd known for five minutes.</p>
+
+    <span class="sublabel public-only">What changed</span>
+    <div class="xlate rv public-only">
+      <div class="xlate-row"><b>Before</b><i>→</i><span>A bare QR code and an address. Everything technically necessary, and none of what a nervous person needs.</span></div>
+      <div class="xlate-row"><b style="color:var(--accent)">Shipped</b><i>→</i><span><strong style="color:var(--ink)">One trust block on the funding ask.</strong> Quiet everywhere else.</span></div>
+    </div>
+
+    <span class="sublabel">The questions it answers</span>
+    <div class="trust-grid" style="margin-top:18px">
+      <div class="trust-item rv"><h3>“Is my money safe?”</h3><p>The screen says it plainly: this is a self-custody wallet, held through Privy, the wallet provider. The key is the user's, and so is the choice to withdraw.</p></div>
+      <div class="trust-item rv"><h3>“What can the agent do?”</h3><p>The screen states the limits: the agent trades with the user's permission, and has no permission to withdraw or transfer.</p></div>
+      <div class="trust-item rv"><h3>“Who is behind this?”</h3><p>A quiet investor strip, shown at the moment of most doubt.</p></div>
+      <div class="trust-item rv"><h3>“Is my account protected?”</h3><p>Multi-factor authentication through Privy, on sign-in and on consequential actions.</p></div>
+    </div>
+
+    <span class="sublabel">Close-up</span>
+    <div data-play class="detail-row rv">
+      <figure class="fig">
+        <div class="loupe">
+          <div class="shot shot--pad"><span class="shot__in"><img src="assets/fresh/senpi/detail-trust.png" width="1074" height="552" alt="Trust block: your funds stay under your control" loading="lazy"><button type="button" class="hot hot--r" data-part="head" data-num="1" style="left:19.00%;top:9.50%;width:78.00%;height:12.50%" aria-label="Note 1: the headline"></button><button type="button" class="hot hot--r" data-part="body" data-num="2" style="left:19.00%;top:24.00%;width:78.00%;height:31.50%" aria-label="Note 2: the mechanism"></button><button type="button" class="hot" data-part="act" data-num="3" style="left:5.00%;top:63.00%;width:90.00%;height:27.50%" aria-label="Note 3: the action"></button></span></div>
+        </div>
+      </figure>
+      <ol class="notes">
+        <li data-for="head"><b>The headline is what the user keeps:</b> control of their funds.</li>
+        <li data-for="body"><b>Mechanism in one line.</b> Self-custody wallets, no keys held, every trade signed.</li>
+        <li data-for="act"><b>The action lives inside the reassurance,</b> so trust and the ask arrive together.</li>
+      </ol>
+    </div>
+
+    <div class="proto proto--phone rv" data-proto="senpi-funding" data-min="0" data-title="Senpi funding, clickable prototype" style="--ar:390/844">
+      <div class="proto__bar"><span class="proto__ctl"><button type="button" class="proto__back" disabled>Back</button><button type="button" class="proto__reset" disabled>Start over</button><button type="button" class="proto__full" aria-haspopup="dialog"><svg class="proto__xi" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg>Expand</button></span></div>
+      <div class="proto__frame"><a class="proto__still" href="proto/senpi-funding/index.html"><img src="proto/senpi-funding/img/card-secure.webp" alt="Deploy card for Beaver Steady, Trade for real: secure your wallet, authorise Senpi, add $100" loading="lazy"></a></div>
+    </div>
+    <figure class="fig lt rv" data-on="dark" style="margin-top:56px">
+      <div class="lt__top"><div class="seg" role="radiogroup" aria-label="Light or dark theme"><button type="button" role="radio" class="seg__b" aria-checked="false" data-theme="light" tabindex="-1">Light</button><button type="button" role="radio" class="seg__b" aria-checked="true" data-theme="dark">Dark</button></div></div>
+      <div class="duo duo--ph" style="--K:88.43px;--R:1.8483;--gap:18px"><div class="duo__row">
+        <div class="duo__i ph" style="--r:0.4621;--p:8px"><span class="duo__in"><img class="tw__l" src="assets/fresh/senpi/app/card-secure.webp" width="780" height="1688" alt="The deploy card in the app, Trade for real chosen: secure your wallet, authorise Senpi, add $100" loading="lazy"><img class="tw__d" src="assets/fresh/senpi/app-dark/card-secure.webp" width="780" height="1688" alt="The deploy card in the app, Trade for real chosen: secure your wallet, authorise Senpi, add $100, dark theme" loading="lazy"></span></div>
+        <div class="duo__i ph" style="--r:0.4621;--p:8px"><span class="duo__in"><img class="tw__l" src="assets/fresh/senpi/app/fund-sheet.webp" width="780" height="1688" alt="The Fund Your Wallet sheet in the app: balance, three ways to add USDC, and the block saying the wallet and its funds stay under your control" loading="lazy"><img class="tw__d" src="assets/fresh/senpi/app-dark/fund-sheet.webp" width="780" height="1688" alt="The Fund Your Wallet sheet in the app: balance, three ways to add USDC, and the block saying the wallet and its funds stay under your control, dark theme" loading="lazy"></span></div>
+        <div class="duo__i ph" style="--r:0.4621;--p:8px"><span class="duo__in"><img class="tw__l" src="assets/fresh/senpi/app/funded.webp" width="780" height="1688" alt="The deploy card with all three steps ticked: secured, authorised, funded, $100 ready, and a Deploy strategy button" loading="lazy"><img class="tw__d" src="assets/fresh/senpi/app-dark/funded.webp" width="780" height="1688" alt="The deploy card with all three steps ticked: secured, authorised, funded, $100 ready, and a Deploy strategy button, dark theme" loading="lazy"></span></div>
+        <div class="duo__i ph" style="--r:0.4621;--p:8px"><span class="duo__in"><img class="tw__l" src="assets/fresh/senpi/app/deployed.webp" width="780" height="1688" alt="The agent's message and the Beaver Steady card marked live and deployed, with a View strategy button" loading="lazy"><img class="tw__d" src="assets/fresh/senpi/app-dark/deployed.webp" width="780" height="1688" alt="The agent's message and the Beaver Steady card marked live and deployed, with a View strategy button, dark theme" loading="lazy"></span></div>
+      </div></div>
+      <figcaption>In the app: the three steps before real money, the funding sheet, funded, and live.</figcaption>
+    </figure>
+    <div class="pull rv" style="margin-top:40px">Reassure at the moment of fear. <em>Stay quiet everywhere else.</em></div>
+  </div>
+</section>
+
+<!-- ================= DECISION 02 ================= -->
+<section id="visibility" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">Decision 02 · Visibility</p>
+    <h2>Show the decisions that matter, not everything the agent did.</h2>
+    <p class="dec-intro">An agent makes hundreds of decisions that never become trades. Show only trades and people see “nothing happened.” Show everything and they see noise.</p>
+    <div class="flow rv" style="margin-top:28px">
+      <span class="flow__step">Scan</span><span class="flow__arrow">→</span>
+      <span class="flow__step">Evaluate</span><span class="flow__arrow">→</span>
+      <span class="flow__step">Reject</span><span class="flow__arrow">→</span>
+      <span class="flow__step">Wait</span><span class="flow__arrow">→</span>
+      <span class="flow__step">Re-evaluate</span>
+    </div>
+
+    <span class="sublabel public-only">What changed</span>
+    <div class="xlate rv public-only">
+      <div class="xlate-row"><b>Before</b><i>→</i><span>Trades only. An agent that was working looked idle.</span></div>
+      <div class="xlate-row"><b style="color:var(--accent)">Shipped</b><i>→</i><span><strong style="color:var(--ink)">A curated decision timeline:</strong> what the agent considered, acted on and skipped, and why.</span></div>
+    </div>
+    <div class="public-only" style="margin-top:36px">
+      <div class="proto rv" data-proto="senpi-scans" data-min="760" data-title="Senpi scans, clickable prototype" style="--ar:1440/900;max-width:1440px">
+        <div class="proto__bar"><span class="proto__ctl"><button type="button" class="proto__back" disabled>Back</button><button type="button" class="proto__reset" disabled>Start over</button><button type="button" class="proto__full" aria-haspopup="dialog"><svg class="proto__xi" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg>Expand</button></span></div>
+        <div class="proto__frame"><a class="proto__still" href="proto/senpi-scans/index.html"><img src="proto/senpi-scans/img/list.webp" alt="Your strategies: live and HyperSim balances, the live strategy Hawk, and the agent panel" loading="lazy"></a></div>
+      </div>
+      <div data-play class="detail-row detail-row--tall rv" style="margin-top:56px">
+        <figure class="fig lt" data-on="light" style="max-width:444px">
+          <div class="lt__top"><div class="seg" role="radiogroup" aria-label="Light or dark theme"><button type="button" role="radio" class="seg__b" aria-checked="true" data-theme="light">Light</button><button type="button" role="radio" class="seg__b" aria-checked="false" data-theme="dark" tabindex="-1">Dark</button></div></div>
+          <div class="shot shot--pad"><span class="shot__in"><img class="tw__l" src="assets/fresh/senpi/detail-scans-final.png" width="800" height="1800" alt="The scan panel for the Lion strategy: counts of opened, skipped and errors, filters, and a timeline of empty scans, an error, an opened position and skipped setups, each with a short reason" loading="lazy"><img src="assets/fresh/senpi/dark/detail-scans-final.png" width="800" height="1800" class="tw__d" alt="The scan panel for the Lion strategy: counts of opened, skipped and errors, filters, and a timeline of empty scans, an error, an opened position and skipped setups, each with a short reason, dark theme" loading="lazy"><button type="button" class="hot hot--r" data-part="wait" data-num="1" style="left:0.00%;top:62.44%;width:100.00%;height:17.33%" aria-label="Note 1: empty scans and skipped setups"></button><button type="button" class="hot hot--r" data-part="count" data-num="2" style="left:2.00%;top:15.20%;width:52.00%;height:7.80%" aria-label="Note 2: the count"></button><button type="button" class="hot hot--r" data-part="open" data-num="3" style="left:0.00%;top:56.67%;width:100.00%;height:5.78%" aria-label="Note 3: an opened position"></button><button type="button" class="hot hot--r" data-part="error" data-num="4" style="left:0.00%;top:45.11%;width:100.00%;height:5.78%" aria-label="Note 4: an error"></button></span></div>
+        </figure>
+        <ol class="notes">
+          <li data-for="wait"><b>Waiting is shown as work.</b> Empty scans and skipped setups are rows, each with its reason.</li>
+          <li data-for="count"><b>The count sits on top:</b> opened, skipped, errors.</li>
+          <li data-for="open"><b>An opened position expands</b> to its reasoning: signal, risk gates, fill, why it's in, what would make it wrong, and conviction.</li>
+          <li data-for="error"><b>An error says</b> what happened, the impact, and what the agent did.</li>
+        </ol>
+      </div>
+    </div>
+
+    <figure class="fig rv" style="margin-top:56px">
+      <div style="max-width:560px">
+      <div class="duo duo--ph" style="--K:41.21px;--R:0.9242;--gap:24px"><div class="duo__row">
+        <div class="duo__i ph" style="--r:0.4621;--p:8px"><span class="duo__in"><img class="tw__l" src="assets/fresh/senpi/app/scans.webp" width="780" height="1688" alt="The scan timeline in the app: counts of opened, skipped and errors, then rows marked Skipped or Opened, each with a short reason" loading="lazy"><img class="tw__d" src="assets/fresh/senpi/app-dark/scans.webp" width="780" height="1688" alt="The scan timeline in the app: counts of opened, skipped and errors, then rows marked Skipped or Opened, each with a short reason, dark theme" loading="lazy"></span></div>
+        <div class="duo__i ph" style="--r:0.4621;--p:8px"><span class="duo__in"><img class="tw__l" src="assets/fresh/senpi/app/scans-opened.webp" width="780" height="1688" alt="The app's timeline filtered to Opened, with one position expanded to its signal, why it's in, what would make it wrong, and conviction" loading="lazy"></span></div>
+      </div></div>
+      </div>
+      <figcaption>The same timeline in the app, and an opened position expanded to its reasoning.</figcaption>
+    </figure>
+
+    <span class="sublabel">Then: the reasoning behind each position</span>
+    <div class="case-body">
+      <p>An opened position doesn't explain itself. So every position carries its reasoning:</p>
+    </div>
+    <div class="xlate rv" style="margin-top:20px">
+      <div class="xlate-row"><b>Thesis</b><i>→</i><span>Why does this position exist?</span></div>
+      <div class="xlate-row"><b>Evidence</b><i>→</i><span>What signals led to the decision?</span></div>
+      <div class="xlate-row"><b>Kill condition</b><i>→</i><span>What would end the position?</span></div>
+      <div class="xlate-row"><b>Conviction</b><i>→</i><span>How confident is the system?</span></div>
+    </div>
+
+    <span class="sublabel">Close-up</span>
+    <div data-play class="detail-row rv" style="margin-top:18px">
+      <figure class="fig" style="max-width:443px">
+        <div class="shot shot--pad"><span class="shot__in"><img src="assets/fresh/senpi/detail-thesis.png" width="798" height="756" alt="An opened META position, expanded: direction, signal, risk gates, fill, why it's in, what would make it wrong, and a 6/10 conviction" loading="lazy"><button type="button" class="hot hot--r" data-part="what" data-num="1" style="left:3.00%;top:21.50%;width:95.00%;height:31.00%" aria-label="Note 1: signal, risk gates and fill"></button><button type="button" class="hot hot--r" data-part="why" data-num="2" style="left:3.00%;top:53.00%;width:95.00%;height:35.50%" aria-label="Note 2: why, wrong if and conviction"></button></span></div>
+      </figure>
+      <ol class="notes">
+        <li data-for="what">One opened position: signal, risk gates, fill, and why it's in.</li>
+        <li data-for="why">Why it's in, what would make it wrong, 6/10 conviction.</li>
+      </ol>
+    </div>
+    <div class="case-body" style="margin-top:32px">
+      <p>A losing trade stops reading as <em>“the AI lost my money”</em> and starts reading as <strong style="color:var(--ink)">“the strategy believed X, and Y invalidated it.”</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DECISION 03 ================= -->
+<section id="control" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">Decision 03 · Control</p>
+    <h2>Ask about consequences, not tools.</h2>
+    <p class="dec-intro">The old permission model interrupted people on their own harmless actions and stayed silent on the agent's consequential ones.</p>
+
+    <span class="sublabel public-only">What changed</span>
+    <div class="xlate rv public-only">
+      <div class="xlate-row"><b>Before</b><i>→</i><span>“Can this agent use this tool?” Asked on harmless actions, and missing on consequential ones.</span></div>
+      <div class="xlate-row"><b style="color:var(--accent)">Shipped</b><i>→</i><span><strong style="color:var(--ink)">“This is what the agent is about to do. Proceed?”</strong> Asked where the consequence is.</span></div>
+    </div>
+
+    <span class="sublabel">Close-up</span>
+    <div class="detail-row rv">
+      <div class="proto" data-proto="senpi-approval" data-min="0" data-title="Senpi approval, clickable prototype" style="--ar:728/403;max-width:728px">
+        <div class="proto__bar"><span class="proto__ctl"><button type="button" class="proto__back" disabled>Back</button><button type="button" class="proto__reset" disabled>Start over</button><button type="button" class="proto__full" aria-haspopup="dialog"><svg class="proto__xi" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg>Expand</button></span></div>
+        <div class="proto__frame"><a class="proto__still" href="proto/senpi-approval/index.html"><img src="proto/senpi-approval/img/card.png" alt="Approval prompt: Close your ETH position? Asset ETH, Market order, strategy wallet. No action is taken until you allow. Deny, Allow always, Allow once." loading="lazy" style="left:3.846%;top:6.948%;width:92.308%;height:86.104%"></a></div>
+      </div>
+      <ol class="notes">
+        <li><b>The title is the consequence</b>, in the user's words: close your ETH position.</li>
+        <li><b>The details read like a receipt:</b> asset, order type, wallet.</li>
+        <li><b>“No action is taken until you allow”</b> says who is in control before the buttons do.</li>
+        <li><b>Three answers:</b> deny, allow once, or allow always. Deny and allow once have keyboard shortcuts.</li>
+      </ol>
+    </div>
+    <figure class="fig lt rv" data-on="dark" style="margin-top:56px">
+      <div class="lt__top"><div class="seg" role="radiogroup" aria-label="Light or dark theme"><button type="button" role="radio" class="seg__b" aria-checked="false" data-theme="light" tabindex="-1">Light</button><button type="button" role="radio" class="seg__b" aria-checked="true" data-theme="dark">Dark</button></div></div>
+      <div class="duo" style="--K:-12.60px;--R:2.3987;--gap:20px"><div class="duo__row">
+        <div class="duo__i shot shot--pad" style="--r:1.9366;--p:22px"><span class="duo__in"><img class="tw__l" src="assets/fresh/senpi/detail-approval.png" width="1344" height="694" alt="The approval prompt on the web: Close your ETH position? with asset, order type and wallet, and Deny, Allow always, Allow once" loading="lazy"><img class="tw__d" src="assets/fresh/senpi/dark/detail-approval.png" width="1344" height="694" alt="The approval prompt on the web: Close your ETH position? with asset, order type and wallet, and Deny, Allow always, Allow once, dark theme" loading="lazy"></span></div>
+        <div class="duo__i ph" style="--r:0.4621;--p:8px"><span class="duo__in"><img class="tw__l" src="assets/fresh/senpi/app/approval.webp" width="780" height="1688" alt="The same prompt in the app's chat, after the message “Close my BTC position”: the tool it will run, and Deny, Allow always, Allow once" loading="lazy"><img class="tw__d" src="assets/fresh/senpi/app-dark/approval.webp" width="780" height="1688" alt="The same prompt in the app's chat, after the message “Close my BTC position”: the tool it will run, and Deny, Allow always, Allow once, dark theme" loading="lazy"></span></div>
+      </div></div>
+      <figcaption>The prompt on the web, and in the app's chat.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= OUTCOMES ================= -->
+<section id="results" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">Outcomes</p>
+    <div class="case-end__metrics" style="margin-top:12px">
+      <div class="metric"><span class="metric__big">~1% → 11%</span><span class="metric__label">of sign-ups funded a wallet</span><span class="metric__note">Team result</span></div>
+      <div class="metric"><span class="metric__big">1M+</span><span class="metric__label">agent-executed trades</span><span class="metric__note">Product scale since relaunch</span></div>
+      <div class="metric"><span class="metric__big">$418M</span><span class="metric__label">trading volume</span><span class="metric__note">Product scale since relaunch</span></div>
+    </div>
+    <div class="case-body" style="margin-top:28px">
+      <p>The conversion gain belongs to the whole body of onboarding, funding and trust work with growth and engineering, not to any single screen. The trade count and volume are product scale since the relaunch, shown for context.</p>
+    </div>
+    <span class="sublabel">How it got built</span>
+    <div class="trust-grid">
+      <div class="trust-item rv"><h3>Measured first</h3><p>With growth and engineering, we instrumented the path from sign-up to first deposit, so each change could be read against the funnel.</p></div>
+      <div class="trust-item rv"><h3>Shipped in steps</h3><p>The work went out iteratively, not as one release.</p></div>
+      <div class="trust-item rv"><h3>Tested before rollout</h3><p>Before multi-factor authentication went live with Privy, I tested it across new users, existing users and the agent's automated trades. The risk to rule out: an agent trading with nobody present can't answer a verification prompt.</p></div>
+    </div>
+    <h2 style="margin-top:56px;font-size:clamp(20px,2.4vw,28px)">Before the relaunch, and now.</h2>
+    <div class="ba rv">
+      <div>
+        <p class="ba__tag">Before</p>
+        <div class="phone-row">
+          <div class="appshot"><img src="assets/senpi/old-1.png" alt="The earlier Senpi app, before the relaunch" loading="lazy"></div>
+          <div class="appshot"><img src="assets/senpi/old-2.png" alt="The earlier Senpi app, before the relaunch" loading="lazy"></div>
+        </div>
+      </div>
+      <div>
+        <p class="ba__tag">Now</p>
+        <div class="phone-row">
+          <div class="appshot"><img src="assets/senpi/app-5.png" alt="Senpi app today, after the relaunch" loading="lazy"></div>
+          <div class="appshot"><img src="assets/senpi/app-6.png" alt="Senpi app today, after the relaunch" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REFLECTION ================= -->
+<section id="reflection" class="case-end">
+  <div class="wrap">
+    <p class="case-label">What I learned</p>
+    <h2>Make autonomy understandable before making it powerful.</h2>
+    <p>The answer wasn't more automation. It was visibility, explanation and control around it. Next in that direction, designed but not yet shipped: strategy-build previews, durable memory and proactive reviews.</p>
+    <p class="case-also">More from Senpi: <a href="simulations.html">HyperSim</a>.</p>
+  </div>
+</section>
+
+<nav class="case-nav" aria-label="Case studies">
+  <div class="wrap">
+    <a href="simulations.html">← Senpi · HyperSim</a>
+    <a href="index.html#work">All work</a>
+  </div>
+</nav>
+
+<a class="next-chapter" href="moxie.html">
+  <div class="wrap">
+    <span class="kicker">Next: Moxie · Creator economy</span>
+    <h2>How do you make a complex market&nbsp;understandable?&nbsp;→</h2>
+  </div>
+</a>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <a class="site-foot__mail" href="mailto:vysakhnair.me@gmail.com">vysakhnair.me@gmail.com</a>
+    <nav aria-label="Footer">
+      <a href="index.html#work">All work</a>
+      <a href="resume.html">Résumé</a>
+      <a href="about.html">About</a>
+      <a href="https://paragraph.com/@designchannel/designer-of-the-week-vysakh-g-nair" target="_blank" rel="noopener">Featured ↗</a>
+      <a href="https://www.linkedin.com/in/vysakhgnair/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </nav>
+  </div>
+</footer>
+
+</div>
+
+<script src="js/seam.js"></script>
+<script src="js/site.js"></script>
+<script src="js/parts.js"></script>
+<script>
+(function () {
+  "use strict";
+  var P = {"s":"BWMln8ThfPMY4D7oqyEC4w==","v":"T+oynnj3N1aV3VyZtfKcYI6TFM1VV6h9j0g5Th7LWBg=","n":600000,"k":"lock:BWMln8ThfPMY"};
+  var root = document.documentElement;
+  function bytes(b64) { var s = atob(b64), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+  function b64(a) { var s = ""; for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); }
+  function utf8(s) { return new TextEncoder().encode(s); }
+  function mark(raw) { return crypto.subtle.digest("SHA-256", raw).then(function (d) { return b64(new Uint8Array(d)); }); }
+  function derive(password) {
+    return crypto.subtle.importKey("raw", utf8(password), "PBKDF2", false, ["deriveBits"]).then(function (base) {
+      return crypto.subtle.deriveBits({ name: "PBKDF2", salt: bytes(P.s), iterations: P.n, hash: "SHA-256" }, base, 256);
+    }).then(function (bits) { return new Uint8Array(bits); });
+  }
+  if (!root.classList.contains("gated")) {     // open in this tab already (or a search engine): make sure a kept key is the right one
+    var kept = null;
+    try { kept = sessionStorage.getItem(P.k); } catch (err) {}
+    if (kept && window.crypto && crypto.subtle) mark(bytes(kept)).then(function (m) { if (m !== P.v) { sessionStorage.removeItem(P.k); location.reload(); } }).catch(function () {});
+    return;
+  }
+  document.body.insertAdjacentHTML("beforeend", "<div class=\"gate\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Password needed\" data-nosnippet><header class=\"nav\">\n  <div class=\"nav__inner\">\n    <a class=\"nav__name\" href=\"index.html\">Vysakh G Nair<span>Product designer</span></a>\n    <nav class=\"nav__links\" aria-label=\"Main\">\n      <a class=\"nav__link\" href=\"index.html#work\" aria-current=\"true\">Work</a>\n      <a class=\"nav__link nav__link--wide\" href=\"index.html#career\">Career</a>\n      <a class=\"nav__link\" href=\"about.html\">About</a>\n      <a class=\"nav__link\" href=\"resume.html\">Résumé</a>\n    </nav>\n  </div>\n</header><div class=\"gate__main\"><section class=\"case-hero lock\">\n  <div class=\"wrap lock__in\">\n    <div class=\"lock__about\">\n      <span class=\"case-hero__chapter\">Senpi · Trust</span>\n      <h1>How do you make AI trustworthy <em class=\"serif-i accent\">when it controls money?</em></h1>\n      <p class=\"lock__why\">This case study covers my current work, so it needs a password.</p>\n    </div>\n    <form class=\"lock__card\" id=\"lockForm\" novalidate>\n      <label class=\"lock__label\" for=\"lockPw\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4.5\" y=\"10.5\" width=\"15\" height=\"10\" rx=\"2.5\"/><path d=\"M8 10.5V7.8a4 4 0 0 1 8 0v2.7\"/></svg>Password</label>\n      <div class=\"lock__field\">\n        <input id=\"lockPw\" name=\"password\" type=\"password\" autocomplete=\"current-password\" autocapitalize=\"off\" autocorrect=\"off\" spellcheck=\"false\" aria-describedby=\"lockMsg\">\n        <button class=\"lock__show\" id=\"lockShow\" type=\"button\" aria-pressed=\"false\" aria-controls=\"lockPw\">Show</button>\n      </div>\n      <p class=\"lock__msg\" id=\"lockMsg\" role=\"alert\"></p>\n      <button class=\"btn lock__go\" id=\"lockGo\" type=\"submit\">Unlock <span aria-hidden=\"true\">→</span></button>\n      <noscript><p class=\"lock__nojs\">Unlocking this page needs JavaScript.</p></noscript>\n      <p class=\"lock__ask\">No password? <a href=\"mailto:vysakhnair.me@gmail.com?subject=Password%20for%20the%20Senpi%20%C2%B7%20Trust%20case%20study\">Email me</a> and I'll send it.</p>\n    </form>\n  </div>\n</section></div><footer class=\"site-foot\">\n  <div class=\"wrap\">\n    <a class=\"site-foot__mail\" href=\"mailto:vysakhnair.me@gmail.com\">vysakhnair.me@gmail.com</a>\n    <nav aria-label=\"Footer\">\n      <a href=\"index.html#work\">All work</a>\n      <a href=\"resume.html\">Résumé</a>\n      <a href=\"about.html\">About</a>\n      <a href=\"https://paragraph.com/@designchannel/designer-of-the-week-vysakh-g-nair\" target=\"_blank\" rel=\"noopener\">Featured ↗</a>\n      <a href=\"https://www.linkedin.com/in/vysakhgnair/\" target=\"_blank\" rel=\"noopener\">LinkedIn ↗</a>\n    </nav>\n  </div>\n</footer></div>");
+  var gate = document.querySelector(".gate"), form = document.getElementById("lockForm"), input = document.getElementById("lockPw");
+  var msg = document.getElementById("lockMsg"), go = document.getElementById("lockGo"), show = document.getElementById("lockShow"), busy = false;
+  function say(text) { msg.textContent = ""; msg.textContent = text; }
+  function wrong(text) {
+    busy = false; go.disabled = false; go.firstChild.nodeValue = "Unlock ";
+    input.setAttribute("aria-invalid", "true"); say(text);
+    form.classList.remove("is-wrong"); void form.offsetWidth; form.classList.add("is-wrong");
+    input.focus(); input.select();
+  }
+  try { if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) input.focus({ preventScroll: true }); } catch (err) {}
+  if (!window.crypto || !crypto.subtle) { say("This browser can't unlock the page here. Try a current browser."); go.disabled = true; return; }
+  show.addEventListener("click", function () {
+    var on = input.type === "password";
+    input.type = on ? "text" : "password"; show.textContent = on ? "Hide" : "Show"; show.setAttribute("aria-pressed", on ? "true" : "false");
+    input.focus();
+  });
+  input.addEventListener("input", function () { if (input.getAttribute("aria-invalid")) { input.removeAttribute("aria-invalid"); msg.textContent = ""; } });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var pw = input.value.normalize("NFC").trim();
+    if (!pw) { wrong("Enter the password."); return; }
+    busy = true; go.disabled = true; go.firstChild.nodeValue = "Unlocking… "; msg.textContent = "";
+    var raw;
+    derive(pw).then(function (r) { raw = r; return mark(r); }).then(function (m) {
+      if (m !== P.v) throw new Error("no");
+      var ok = false;
+      try { sessionStorage.setItem(P.k, b64(raw)); ok = sessionStorage.getItem(P.k) === b64(raw); } catch (err) {}
+      // Load afresh, so the page starts as it would for any visitor; without storage, just lift the screen.
+      if (ok) location.reload(); else { gate.remove(); root.classList.remove("gated"); window.scrollTo(0, 0); }
+    }).catch(function () { wrong("That password didn't work. Check it and try again."); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making a creator-token market understandable · Moxie · Vysakh G Nair</title>
+<meta name="description" content="How do you make a complex market understandable? Case study: Moxie's creator tokens, from Farcaster Frames to an in-house platform to AI-assisted trading.">
+<!-- seo -->
+<meta name="author" content="Vysakh G Nair">
+<link rel="canonical" href="https://vysakh-nair.github.io/moxie.html">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Vysakh G Nair">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://vysakh-nair.github.io/moxie.html">
+<meta property="og:title" content="Making a creator-token market understandable · Moxie · Vysakh G Nair">
+<meta property="og:description" content="How do you make a complex market understandable? Case study: Moxie's creator tokens, from Farcaster Frames to an in-house platform to AI-assisted trading.">
+<meta property="og:image" content="https://vysakh-nair.github.io/assets/og/moxie.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Moxie · Creator economy: How do you make a complex market understandable?">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Making a creator-token market understandable · Moxie · Vysakh G Nair">
+<meta name="twitter:description" content="How do you make a complex market understandable? Case study: Moxie's creator tokens, from Farcaster Frames to an in-house platform to AI-assisted trading.">
+<meta name="twitter:image" content="https://vysakh-nair.github.io/assets/og/moxie.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://vysakh-nair.github.io/moxie.html#article","mainEntityOfPage":"https://vysakh-nair.github.io/moxie.html","url":"https://vysakh-nair.github.io/moxie.html","headline":"How do you make a complex market understandable?","name":"Making a creator-token market understandable · Moxie · Vysakh G Nair","description":"How do you make a complex market understandable? Case study: Moxie's creator tokens, from Farcaster Frames to an in-house platform to AI-assisted trading.","image":"https://vysakh-nair.github.io/assets/og/moxie.png","author":{"@id":"https://vysakh-nair.github.io/#person"},"creator":{"@id":"https://vysakh-nair.github.io/#person"},"publisher":{"@id":"https://vysakh-nair.github.io/#person"},"about":["Creator economy","Marketplaces","Consumer product design","Brand design"],"genre":"Design case study","inLanguage":"en","dateModified":"2026-12-22","isPartOf":{"@id":"https://vysakh-nair.github.io/#website"}},{"@type":"Person","@id":"https://vysakh-nair.github.io/#person","name":"Vysakh G Nair","alternateName":"Vysakh Nair","url":"https://vysakh-nair.github.io/","image":"https://vysakh-nair.github.io/assets/about/me.jpg","jobTitle":"Founding Product Designer","description":"Product designer who designs the layer between systems and people: AI agents, developer tools and financial products.","worksFor":{"@type":"Organization","name":"Senpi"},"address":{"@type":"PostalAddress","addressLocality":"Bangalore","addressCountry":"IN"},"knowsAbout":["Product design","User experience design","Interaction design","AI agents","Developer tools","Financial products"],"sameAs":["https://www.linkedin.com/in/vysakhgnair/","https://github.com/vysakh-nair"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vysakh G Nair","item":"https://vysakh-nair.github.io/"},{"@type":"ListItem","position":2,"name":"Moxie · Creator economy","item":"https://vysakh-nair.github.io/moxie.html"}]}]}</script>
+<!-- /seo -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/core.css">
+<link rel="stylesheet" href="css/parts.css">
+<link rel="stylesheet" href="css/case.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0c0e'/><path d='M22 0h36v100H22A22 22 0 0 1 0 78V22A22 22 0 0 1 22 0z' fill='%23ffd231'/><rect x='55' width='6' height='100' fill='%23fff'/></svg>">
+<script>(function(){var d=document.documentElement,q=location.search;d.classList.remove("no-js");d.classList.add("js");if(/[?&]draft\b/.test(q))d.classList.add("draft");var all=/[?&]all\b/.test(q);if(all)d.classList.add("all");try{if(!all&&!sessionStorage.getItem("seamIntro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("intro")}catch(e){}window.__seamFailsafe=setTimeout(function(){d.classList.remove("intro");d.classList.add("no-seam")},4000)})();</script>
+</head>
+<body class="page page--moxie">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="layer layer--d" id="designed">
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="nav__name" href="index.html">Vysakh G Nair<span>Product designer</span></a>
+    <nav class="nav__links" aria-label="Main">
+      <a class="nav__link" href="index.html#work" aria-current="true">Work</a>
+      <a class="nav__link nav__link--wide" href="index.html#career">Career</a>
+      <a class="nav__link" href="about.html">About</a>
+      <a class="nav__link" href="resume.html">Résumé</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="case-hero">
+  <div class="wrap">
+    <span class="case-hero__chapter">Moxie · Creator economy<span class="case-hero__pos">3 of 4</span></span>
+    <h1>How do you make a complex market <em class="serif-i accent">understandable?</em></h1>
+    <p class="case-hero__standfirst">Moxie let people launch, discover and trade creator tokens: tokens tied to a creator, which supporters can buy and trade. The idea was simple; the system underneath wasn't. With the founders and engineering, I designed the product end to end through three phases: first as Frames, small interactive apps inside posts on the Farcaster social network, then as our own platform, then with AI-assisted trading. The goal: people understand the outcome without having to understand the infrastructure. Moxie was the company's second product, after Airstack.</p>
+    <div class="case-hero__facts">
+      <span class="kicker">2024–2025</span>
+      <span class="kicker">Frames → in-house → AI</span>
+      <span class="kicker kicker--status">Shipped</span>
+    </div>
+    <div class="reel" data-reel>
+      <ul class="reel__track" aria-label="Screens from this project">
+    <li class="reel__item reel__item--web" style="--ar:1.6"><img src="assets/fresh/moxie/ai-chat.webp" width="2880" height="1844" alt="Moxie AI chat: the question “What tokens should I buy?” and an answer listing five tokens" decoding="async"></li>
+    <li class="reel__item reel__item--phone" style="--ar:0.4367"><img src="assets/fresh/moxie/screens/ai-chat-app.png" width="1179" height="2700" alt="Moxie&#x27;s agent chat on a phone" decoding="async"></li>
+    <li class="reel__item reel__item--web" style="--ar:1.6"><img src="assets/fresh/moxie/screens/agent-wallet-expanded.png" width="2880" height="1844" alt="Moxie&#x27;s agent wallet, expanded: balance, the address to fund it, and each token with Contract, Receive and Send or Transfer" decoding="async" loading="lazy"></li>
+    <li class="reel__item reel__item--web" style="--ar:1.6"><img src="assets/fresh/moxie/screens/orders-revamp-automations.png" width="2880" height="1844" alt="Your Orders, Automations tab: filled orders, each with the rule that triggered it" decoding="async" loading="lazy"></li>
+    <li class="reel__item reel__item--phone" style="--ar:0.4367"><img src="assets/fresh/moxie/screens/orders-revamp-app.png" width="1179" height="2700" alt="Moxie orders on a phone" decoding="async" loading="lazy"></li>
+    <li class="reel__item reel__item--web" style="--ar:1.6"><img src="assets/fresh/moxie/price-curve-top.webp" width="2880" height="2592" alt="Moxie settings on the web: “Your creator coin price curve” with four presets, then rewards for fans, communication preference and wallets" decoding="async" loading="lazy"></li>
+    <li class="reel__item reel__item--web" style="--ar:1.6"><img src="assets/fresh/moxie/open-orders.webp" width="2880" height="1844" alt="Your Limit Orders: a table of orders with their status, expiry and fill" decoding="async" loading="lazy"></li>
+      </ul>
+      <div class="reel__ctl"><button type="button" class="reel__btn reel__prev" aria-label="Previous screens"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" class="reel__btn reel__next" aria-label="Next screens"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></div>
+    </div>
+    <div class="case-end__metrics" style="margin-top:32px">
+      <div class="metric"><span class="metric__big">10K+</span><span class="metric__label">creator token launches, in the Frames phase</span><span class="metric__note">Product scale</span></div>
+      <div class="metric"><span class="metric__big">$5M+</span><span class="metric__label">trading volume through Frames</span><span class="metric__note">Product scale</span></div>
+      <div class="metric"><span class="metric__big">~$25M</span><span class="metric__label">Moxie token market cap</span><span class="metric__note">Market context</span></div>
+    </div>
+    <div class="scope rv">
+      <div><span class="kicker">Role</span><p>Founding product designer · only designer</p></div>
+      <div><span class="kicker">Owned</span><p>Product &amp; brand design, end to end</p></div>
+      <div><span class="kicker">Worked with</span><p>Founders · engineering</p></div>
+      <div><span class="kicker">Scope</span><p>Frames → platform · token launch · trading · discovery</p></div>
+    </div>
+    <figure class="fig rv" style="margin-top:44px">
+      <div class="shot"><img src="assets/fresh/moxie/cover.webp" width="2400" height="1260" alt="An illustration: four cartoon monsters in a field holding signs, under the line “Moxie Makes Fandom Fun &amp; Rewarding!”" loading="lazy"></div>
+      <figcaption>Moxie: creator tokens on Base, a blockchain built by Coinbase.</figcaption>
+    </figure>
+  </div>
+  <template class="brief brief--case" data-box=".shot">
+    <p class="brief__k">The reasoning · Moxie · Creator economy</p>
+    <dl>
+      <div><dt>Problem</dt><dd>Supporting a creator meant first understanding wallets, tokens, liquidity and exchanges.</dd></div>
+      <div><dt>Evidence</dt><dd>A purchase inside a Frame took 5–8 button screens, with nowhere to hold context. The same questions kept returning: how is this priced, did my purchase go through?</dd></div>
+      <div><dt>Decision</dt><dd>Translate the mechanics into familiar actions and keep the complexity inside the product.</dd></div>
+      <div><dt>Trade-off</dt><dd>Leaving Frames gave up the feed, where discovery happened, to get room to hold context.</dd></div>
+      <div><dt>Result</dt><dd>10,000+ tokens launched in the Frames phase. What began there became a standalone product for discovering and trading tokens on Base.</dd></div>
+    </dl>
+  </template>
+</section>
+
+<nav class="case-toc" aria-label="On this page">
+  <div class="wrap">
+    <span class="case-toc__k">On this page</span>
+    <a href="#problem">Problem</a>
+    <a href="#distribution">Distribution</a>
+    <a href="#language">Language</a>
+    <a href="#trading">Trading</a>
+    <a href="#results">Results</a>
+    <a href="#reflection">Reflection</a>
+  </div>
+</nav>
+
+<!-- ================= PROBLEM ================= -->
+<section id="problem" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">The problem</p>
+    <h2>Crypto asked people to understand the system before they could take part.</h2>
+    <div class="case-body">
+      <p>A creator wanted to launch something for their community. A supporter wanted to back a creator they believed in. Underneath both sat a chain of infrastructure:</p>
+    </div>
+    <div class="flow rv" style="margin-top:24px">
+      <span class="flow__step">Wallet</span><span class="flow__arrow">→</span>
+      <span class="flow__step">Token</span><span class="flow__arrow">→</span>
+      <span class="flow__step">Transaction</span><span class="flow__arrow">→</span>
+      <span class="flow__step">Price</span><span class="flow__arrow">→</span>
+      <span class="flow__step">Liquidity</span><span class="flow__arrow">→</span>
+      <span class="flow__step">Exchange</span>
+    </div>
+    <div class="pull rv" style="margin-top:32px">The value proposition was social. <em>The interaction model was financial.</em></div>
+  </div>
+</section>
+
+<!-- ================= DECISION 01 ================= -->
+<section id="distribution" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">Decision 01 · Distribution</p>
+    <h2>Start where discovery already happens.</h2>
+    <p class="dec-intro">We built inside Frames, in the Farcaster feed: see a creator, view the token, buy and confirm without leaving the post.</p>
+    <div class="gallery gallery--2 rv">
+      <figure class="fig">
+        <div class="shot"><video src="assets/moxie/frames-demo.mp4" autoplay loop muted playsinline></video></div>
+        <figcaption>A live Frame: launch and trade without leaving the feed.</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="shot"><video src="assets/moxie/frames-demo-2.mp4" autoplay loop muted playsinline></video></div>
+        <figcaption>Discovery stayed social: creators first, tokens second.</figcaption>
+      </figure>
+    </div>
+    <div class="dec-impact rv">
+      <span class="kicker">Result and trade-off</span>
+      <p>10,000+ launches and $5M+ onchain volume proved the idea. The cost: button-driven journeys of <strong style="color:var(--ink)">5–8 states</strong>, mostly forward and back, with nowhere to hold context. That limit set up the next decision.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DECISION 02 ================= -->
+<section id="language" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">Decision 02 · Language</p>
+    <h2>Don't teach crypto. Translate it.</h2>
+    <p class="dec-intro">Moving in-house gave us control of navigation, discovery, trading and market data. The principle: neither hide the complexity nor expose it raw. Reveal it progressively.</p>
+
+    <figure class="fig rv public-only" style="margin-top:36px">
+      <div class="duo" style="--K:28.62px;--R:1.5724;--gap:20px"><div class="duo__row">
+        <div class="duo__i shot" style="--r:1.1111;--p:0px"><span class="duo__in"><img class="tw__l" src="assets/fresh/moxie/price-curve-top.webp" width="2880" height="2592" alt="Moxie settings on the web: “Your creator coin price curve” with four presets, then rewards for fans, communication preference and wallets" loading="lazy"></span></div>
+        <div class="duo__i ph" style="--r:0.4613;--p:8px"><span class="duo__in"><img class="tw__l" src="assets/fresh/moxie/screens/settings-app-top.webp" alt="Moxie settings in the app: “Your creator coin price curve” showing the Moderate preset, then rewards for fans and communication preference" loading="lazy"></span></div>
+      </div></div>
+      <figcaption>Creator settings on the web and in the app. The price curve is a choice of presets, described as “How the price of your creator coin changes with each buy or sell.”</figcaption>
+    </figure>
+
+    <div class="xlate rv" style="margin-top:44px">
+      <div class="xlate-row"><b>Bonding curve</b><i>→</i><span>How does the price change? <em style="font-style:normal;color:var(--ink-50)">(A formula that sets the price from how many tokens have been bought.)</em></span></div>
+      <div class="xlate-row"><b>Market cap</b><i>→</i><span>How large is this economy?</span></div>
+      <div class="xlate-row"><b>Liquidity</b><i>→</i><span>How easily can I trade this?</span></div>
+      <div class="xlate-row"><b>Gas</b><i>→</i><span>What will this transaction cost?</span></div>
+      <div class="xlate-row"><b>Transaction</b><i>→</i><span>Did my purchase go through?</span></div>
+    </div>
+
+    <span class="sublabel">Close-up</span>
+    <div data-play class="detail-row rv">
+      <figure class="fig">
+        <div class="shot shot--pad"><span class="shot__in"><img src="assets/fresh/moxie/detail-curve.png" width="1368" height="696" alt="Price curve presets, from Conservative to Supa Based, each with its volatility relative to the others, and a Sign button" loading="lazy"><button type="button" class="hot" data-part="shape" data-num="1" style="left:2.50%;top:5.00%;width:95.00%;height:29.00%" aria-label="Note 1: the four curve shapes"></button><button type="button" class="hot hot--r" data-part="vol" data-num="2" style="left:27.00%;top:49.50%;width:70.50%;height:26.50%" aria-label="Note 2: the volatility of each preset"></button><button type="button" class="hot" data-part="names" data-num="3" style="left:2.50%;top:35.00%;width:95.00%;height:9.50%" aria-label="Note 3: the names of the presets"></button></span></div>
+      </figure>
+      <ol class="notes">
+        <li data-for="shape"><b>The curve is a shape you pick</b>, not a formula you configure.</li>
+        <li data-for="vol"><b>Volatility is relative</b>: each preset says how much wilder it is than the others.</li>
+        <li data-for="names"><b>Names carry the tone</b> of the community, from Conservative to Supa Based.</li>
+      </ol>
+    </div>
+    <div style="margin-top:44px">
+      <div class="proto rv" data-proto="moxie-curve" data-min="760" data-title="Moxie curve, clickable prototype" style="--ar:1440/922;max-width:1440px">
+        <div class="proto__bar"><span class="proto__ctl"><button type="button" class="proto__back" disabled>Back</button><button type="button" class="proto__reset" disabled>Start over</button><button type="button" class="proto__full" aria-haspopup="dialog"><svg class="proto__xi" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg>Expand</button></span></div>
+        <div class="proto__frame"><a class="proto__still" href="proto/moxie-curve/index.html"><img src="proto/moxie-curve/img/settings.webp" alt="Moxie, Your Settings: the creator coin price curve is Moderate, with an Edit link" loading="lazy"></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DECISION 03 ================= -->
+<section id="trading" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">Decision 03 · Trading</p>
+    <h2>Make a trade a decision, not a transaction builder.</h2>
+    <p class="dec-intro">One screen answers what am I buying, what am I paying, what will I get, and what happens next.</p>
+    <div class="case-end__metrics rv" style="margin-top:28px">
+      <div class="metric"><span class="metric__big">5–8 → 1–3</span><span class="metric__label">steps to buy one creator's token: button screens in a Frame before, screens in our product after</span><span class="metric__note">Design-flow count, not a user outcome</span></div>
+    </div>
+
+    <figure class="fig rv" style="margin-top:36px">
+      <div class="duo" style="--K:28.62px;--R:1.7113;--gap:20px"><div class="duo__row">
+        <div class="duo__i shot" style="--r:1.2500;--p:0px"><span class="duo__in"><img class="tw__l" src="assets/fresh/moxie/trade/token-page-web.png" alt="A creator's token page on the web: profile, graduation progress, a price chart, and a buy and sell widget beside it" loading="lazy"></span></div>
+        <div class="duo__i ph" style="--r:0.4613;--p:8px"><span class="duo__in"><img class="tw__l" src="assets/fresh/moxie/trade/token-page-app-v5-buy-sell.png" alt="The same token page in the app, on its Buy/Sell tab: sell MOXIE, buy the creator's coin, and a Connect wallet button" loading="lazy"></span></div>
+      </div></div>
+      <figcaption>A creator's token page on the web, and its Buy/Sell tab in the app.</figcaption>
+    </figure>
+    <div style="margin-top:44px">
+      <div class="proto rv" data-proto="moxie-trade" data-min="760" data-title="Moxie trade, clickable prototype" style="--ar:1440/922;max-width:1440px">
+        <div class="proto__bar"><span class="proto__ctl"><button type="button" class="proto__back" disabled>Back</button><button type="button" class="proto__reset" disabled>Start over</button><button type="button" class="proto__full" aria-haspopup="dialog"><svg class="proto__xi" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg>Expand</button></span></div>
+        <div class="proto__frame"><a class="proto__still" href="proto/moxie-trade/index.html"><img src="proto/moxie-trade/img/skill-before.webp" alt="Moxie, the Social Alpha skill page: the list has betashop.eth and markcarey, with a Buy & Add Users button" loading="lazy"></a></div>
+      </div>
+    </div>
+
+    <span class="sublabel">Close-up</span>
+    <div data-play class="rv" style="margin-top:24px">
+      <figure class="fig">
+        <div class="loupe">
+          <div class="shot shot--pad"><span class="shot__in"><img src="assets/fresh/moxie/detail-orders-table.png" width="1840" height="1078" alt="Order states: open, filled, expired, cancelled" loading="lazy"><button type="button" class="hot" data-part="state" data-num="1" style="left:44.50%;top:0.00%;width:13.50%;height:100.00%" aria-label="Note 1: the state of each order"></button><button type="button" class="hot" data-part="time" data-num="2" style="left:58.50%;top:0.00%;width:20.00%;height:100.00%" aria-label="Note 2: when each order expires or was filled"></button><button type="button" class="hot" data-part="fill" data-num="3" style="left:79.00%;top:0.00%;width:14.50%;height:100.00%" aria-label="Note 3: how much of each order is filled"></button></span></div>
+        </div>
+      </figure>
+      <ol class="notes notes--row">
+        <li data-for="state"><b>Every state has its own word and colour</b>: open, filled, expired, cancelled.</li>
+        <li data-for="time"><b>Time is concrete</b>: a countdown while open, a timestamp once filled.</li>
+        <li data-for="fill"><b>Progress is visible at a glance</b> with a fill bar.</li>
+      </ol>
+    </div>
+    <div style="margin-top:44px">
+      <div class="proto rv" data-proto="moxie-orders" data-min="760" data-title="Moxie orders, clickable prototype" style="--ar:1440/922;max-width:1440px">
+        <div class="proto__bar"><span class="proto__ctl"><button type="button" class="proto__back" disabled>Back</button><button type="button" class="proto__reset" disabled>Start over</button><button type="button" class="proto__full" aria-haspopup="dialog"><svg class="proto__xi" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg>Expand</button></span></div>
+        <div class="proto__frame"><a class="proto__still" href="proto/moxie-orders/index.html"><img src="proto/moxie-orders/img/list.webp" alt="Moxie, Your Limit Orders: six orders that are open, filled, expired or cancelled, each with a fill bar" loading="lazy"></a></div>
+      </div>
+    </div>
+
+    <span class="sublabel">Then: ask instead of navigate</span>
+    <div class="case-body">
+      <p>Search, inspect, configure, trade became <strong style="color:var(--ink)">ask, understand, act.</strong> For anything consequential, people still saw what the agent understood, what it would cost and what they would get before it executed.</p>
+    </div>
+    <div class="gallery gallery--2 rv">
+      <figure class="fig">
+        <div class="shot shot--web"><img src="assets/fresh/moxie/ai-chat.webp" width="2880" height="1844" alt="Moxie AI chat: the question “What tokens should I buy?” and an answer listing five tokens" loading="lazy"></div>
+        <figcaption>Ask the market a question.</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="shot shot--web"><img src="assets/fresh/moxie/open-orders.webp" width="2880" height="1844" alt="Your Limit Orders: a table of orders with their status, expiry and fill" loading="lazy"></div>
+        <figcaption>From answer to order in the same place.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OUTCOMES ================= -->
+<section id="results" class="case-section case-section--rule">
+  <div class="wrap">
+    <p class="case-label">Outcomes</p>
+    <div class="case-end__metrics" style="margin-top:12px">
+      <div class="metric"><span class="metric__big">10K+</span><span class="metric__label">creator token launches, in the Frames phase</span><span class="metric__note">Product scale</span></div>
+      <div class="metric"><span class="metric__big">$5M+</span><span class="metric__label">trading volume through Frames</span><span class="metric__note">Product scale</span></div>
+      <div class="metric"><span class="metric__big">~$25M</span><span class="metric__label">Moxie token market cap</span><span class="metric__note">Market context</span></div>
+    </div>
+    <div class="case-body" style="margin-top:28px">
+      <p>What began inside Frames became a standalone product for trading tokens on Base. Launches and volume are product scale from the Frames phase. The market cap belongs to the Moxie token and is shown as context. None of the three measures a single design decision.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REFLECTION ================= -->
+<section id="reflection" class="case-end">
+  <div class="wrap">
+    <p class="case-label">What I learned</p>
+    <h2>Good crypto UX doesn't hide complexity. It puts it where it belongs.</h2>
+  </div>
+</section>
+
+<nav class="case-nav" aria-label="Case studies">
+  <div class="wrap">
+    <a href="senpi.html">← Senpi · Trust</a>
+    <a href="index.html#work">All work</a>
+  </div>
+</nav>
+
+<a class="next-chapter" href="airstack.html">
+  <div class="wrap">
+    <span class="kicker">Next: Airstack · Developer tools</span>
+    <h2>How do you make infrastructure&nbsp;tangible?&nbsp;→</h2>
+  </div>
+</a>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <a class="site-foot__mail" href="mailto:vysakhnair.me@gmail.com">vysakhnair.me@gmail.com</a>
+    <nav aria-label="Footer">
+      <a href="index.html#work">All work</a>
+      <a href="resume.html">Résumé</a>
+      <a href="about.html">About</a>
+      <a href="https://paragraph.com/@designchannel/designer-of-the-week-vysakh-g-nair" target="_blank" rel="noopener">Featured ↗</a>
+      <a href="https://www.linkedin.com/in/vysakhgnair/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </nav>
+  </div>
+</footer>
+
+</div>
+
+<script src="js/seam.js"></script>
+<script src="js/site.js"></script>
+<script src="js/parts.js"></script>
+</body>
+</html>
